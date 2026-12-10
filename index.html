@@ -1498,7 +1498,7 @@ var BN={jp:["🎌","ياباني","مسلسلات وأفلام يابانية (�
 function subsOf(g){if(g==="bk")return [["bka","عربي"],["bke","أجنبي"]];if(g==="dn"){dnInit();return S.dn.secs.map(function(c){return ["dn:"+c.id,dnTheme(c.id).ic+" "+c.name]})}var s=[[g,g==="mh"?"منهوا":isBook(g)?"كتب":"مسلسلات"]];if(hasMovies(g))s.push([g+"_m","أفلام"]);if(g==="ar")s.push(["ar_p","مسرحيات"]);if(g==="en"){s.push(["cn","أنيميشن (مسلسلات)"]);s.push(["cn_m","أنيميشن (أفلام)"])}return s}
 function renderSide(){
   var m=dinView?"din":charView?"chars":topView?"top":"works";
-  var h='<div class="logo">'+nameHtml()+'<small>نسخة 57</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
+  var h='<div class="logo">'+nameHtml()+'<small>نسخة 58</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
   GROUPS.forEach(function(G){
     var b=BN[G.id],isD=G.id==="dn",subs=subsOf(G.id);
     var cnt=function(id){if(String(id).indexOf("dn:")===0){var sid=id.slice(3);return S.dn.sh.filter(function(x){return x.sec===sid}).length}return S.items.filter(function(i){return i.cat===id}).length};
@@ -2392,6 +2392,17 @@ function mergeS(a,b){
   [older.del||{},newer.del||{}].forEach(function(d){Object.keys(d).forEach(function(k){if(d[k]>cut&&!(del[k]>=d[k]))del[k]=d[k]})});
   var map={};
   [older,newer].forEach(function(src,idx){(src.items||[]).forEach(function(i){var o=map[i.id];if(!o){map[i.id]=i;return}var ou=o.u||0,nu=i.u||0;if(nu>ou||(nu===ou&&idx===1))map[i.id]=i})});
+  var kt={},kn={},nrm=function(t){return String(t||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"")};
+  Object.keys(map).sort().forEach(function(id){
+    var x=map[id],nt=nrm(x.title),a=x.tid?kt[x.cat+"|"+x.tid]:null,b=nt?kn[x.cat+"|"+nt]:null,d=a||(b&&(!x.year||!b.year||String(x.year)===String(b.year))?b:null);
+    if(d&&d.id!==x.id){
+      var w=(x.u||0)>(d.u||0)?x:d,l=w===x?d:x,hr=function(i){return i.ov!=null||Object.keys(i.scores||{}).length>0};
+      if(!hr(w)&&hr(l)){w.ov=l.ov;w.scores=l.scores}
+      if(!w.tid&&l.tid)w.tid=l.tid;
+      del["i:"+l.id]=Date.now();delete map[l.id];x=w;
+    }
+    if(x.tid)kt[x.cat+"|"+x.tid]=x;if(nt)kn[x.cat+"|"+nt]=x;
+  });
   m.items=Object.keys(map).filter(function(id){var t=del["i:"+id];return !(t&&t>=(map[id].u||0))}).sort().map(function(id){return JSON.parse(JSON.stringify(map[id]))});
   m.del=del;
   if(!m.actors&&older.actors)m.actors=older.actors;
