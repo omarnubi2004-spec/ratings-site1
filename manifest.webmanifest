@@ -1,6 +1,6 @@
 {
- "name": "تقييماتي",
- "short_name": "تقييماتي",
+ "name": "فهرس",
+ "short_name": "فهرس",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",

@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Aref+Ruqaa:wght@700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0f;--card:#16161d;--card2:#1f1f2a;--tx:#f2f2f5;--mut:#8b8b99;--ac:#e5383b;--bd:#2a2a36}
+:root{--bg:#0e1118;--card:#171b26;--card2:#212737;--tx:#f2f2f5;--mut:#8f98ad;--ac:#7c8cff;--bd:#2a3144}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0 auto;background:radial-gradient(1200px 500px at 50% -200px,#2a0f14 0%,var(--bg) 60%);background-color:var(--bg);color:var(--tx);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;max-width:720px;padding:14px 14px 110px;min-height:100vh}
 h1{font-size:24px;margin:6px 0 10px;font-weight:900}
@@ -66,7 +66,7 @@ h2{margin:0 0 4px;font-size:22px}
 #nav button.on{color:var(--ac)}
 #nav button{background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:6px 10px;cursor:pointer}
 #nav button.on{color:#fff;font-weight:700}
-#nav .fab{background:var(--ac);color:#fff;font-size:28px;width:54px;height:54px;border-radius:50%;margin-top:-28px;box-shadow:0 6px 18px rgba(229,56,59,.55);padding:0;line-height:1}
+#nav .fab{background:var(--ac);color:#fff;font-size:28px;width:54px;height:54px;border-radius:50%;margin-top:-28px;box-shadow:0 6px 18px rgba(124,140,255,.55);padding:0;line-height:1}
 #form,#menu{display:none;position:fixed;inset:0;overflow:auto;background:var(--bg);z-index:50;padding:14px 14px 40px;max-width:720px;margin:0 auto}
 .ovt{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .hero{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
@@ -90,7 +90,7 @@ input[type=text],textarea,select{width:100%;padding:10px;border-radius:10px;bord
 .res{display:flex;gap:10px;align-items:center;padding:6px;border:1px solid var(--bd);border-radius:10px;margin:4px 0;cursor:pointer;background:var(--card)}
 .res img,.ph{width:38px;height:56px;object-fit:cover;border-radius:6px;background:var(--bd)}
 details summary{cursor:pointer}
-:root{--glow:#2a0f14}
+:root{--glow:#1a1f45}
 body{background:radial-gradient(1200px 500px at 50% -200px,var(--glow) 0%,var(--bg) 60%);background-color:var(--bg)}
 body[data-cat="en"]{--ac:#4f8cff;--glow:#12285a}
 body[data-cat="kr"]{--ac:#ff5c8a;--glow:#4a1230}
@@ -205,6 +205,7 @@ body[data-cat="bka"] .banner,body[data-cat="bke"] .banner{background-image:repea
 <h1 id="hdr"></h1>
 <div class="mut" id="sync"></div>
 <div id="banner"></div>
+<div id="newsb"></div>
 <div class="tabs" id="tabs"></div>
 <div class="tabs" id="subt" style="margin-top:8px"></div>
 <div class="tabs" id="sf" style="margin-top:8px"></div>
@@ -1498,7 +1499,7 @@ var BN={jp:["🎌","ياباني","مسلسلات وأفلام يابانية (�
 function subsOf(g){if(g==="bk")return [["bka","عربي"],["bke","أجنبي"]];if(g==="dn"){dnInit();return S.dn.secs.map(function(c){return ["dn:"+c.id,dnTheme(c.id).ic+" "+c.name]})}var s=[[g,g==="mh"?"منهوا":isBook(g)?"كتب":"مسلسلات"]];if(hasMovies(g))s.push([g+"_m","أفلام"]);if(g==="ar")s.push(["ar_p","مسرحيات"]);if(g==="en"){s.push(["cn","أنيميشن (مسلسلات)"]);s.push(["cn_m","أنيميشن (أفلام)"])}return s}
 function renderSide(){
   var m=dinView?"din":charView?"chars":topView?"top":"works";
-  var h='<div class="logo">'+nameHtml()+'<small>نسخة 60</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
+  var h='<div class="logo">'+nameHtml()+'<small>نسخة 61</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
   GROUPS.forEach(function(G){
     var b=BN[G.id],isD=G.id==="dn",subs=subsOf(G.id);
     var cnt=function(id){if(String(id).indexOf("dn:")===0){var sid=id.slice(3);return S.dn.sh.filter(function(x){return x.sec===sid}).length}return S.items.filter(function(i){return i.cat===id}).length};
@@ -1774,7 +1775,7 @@ function renderDin(){
   $("list").innerHTML=h;
 }
 
-var GROUPS=[{id:"ar",name:"عربي"},{id:"en",name:"أجنبي"},{id:"kr",name:"كوري"},{id:"jp",name:"ياباني"},{id:"an",name:"أنمي"},{id:"mh",name:"منهوا"},{id:"bk",name:"كتب"},{id:"dn",name:"دين"}];
+var GROUPS=[{id:"en",name:"أجنبي"},{id:"kr",name:"كوري"},{id:"ar",name:"عربي"},{id:"an",name:"أنمي"},{id:"jp",name:"ياباني"},{id:"mh",name:"منهوا"},{id:"bk",name:"كتب"},{id:"dn",name:"دين"}];
 function gOf(id){var g=grp(id);return (g==="bka"||g==="bke")?"bk":g==="cn"?"en":g}
 function isBook(id){var g=grp(id);return g==="bka"||g==="bke"}
 var BSTAT=[["done","قريته"],["watching","بقرأه حاليا"],["dropped","مش عاوز أكمله"],["resume","هكمله بعدين"],["later","هقرأه بعدين"],["skip","مش عاوز أقرأه"]];
@@ -2754,7 +2755,7 @@ function drwOpen(){$("drw").innerHTML=drwHtml();document.body.classList.add("dro
 function drwClose(){document.body.classList.remove("dro")}
 function drwRun(n){drwClose();var f=DRF[n];if(f)setTimeout(f,120)}
 (function(){
-  var st=document.createElement("style");st.textContent="#drwo{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:900}#drw{position:fixed;top:0;bottom:0;right:0;width:min(84vw,340px);background:#151b26;z-index:901;transform:translateX(105%);transition:transform .25s;overflow-y:auto;direction:rtl;padding:14px 0 60px}body.dro #drwo{opacity:1;pointer-events:auto}body.dro #drw{transform:none}.dr,.dg summary{display:flex;align-items:center;gap:18px;width:100%;background:none;border:0;color:#e8eaf0;font:inherit;font-size:17px;padding:14px 22px;text-align:right;cursor:pointer;list-style:none}.dg summary::-webkit-details-marker{display:none}.dr small,.dg summary small{margin-right:auto;opacity:.6;font-size:13px}.dr.on{background:rgba(229,56,59,.2);color:#ff9a9c}.dr.sub{padding:11px 62px 11px 22px;font-size:15px}.dv{height:1px;background:rgba(255,255,255,.12);margin:8px 0}.dsec{padding:6px 22px;opacity:.6;font-size:13px}.dh{display:flex;align-items:center;gap:14px;padding:18px 22px 14px}.dav{width:56px;height:56px;border-radius:50%;background:#2a3344;display:flex;align-items:center;justify-content:center;color:#9aa4b8}.dav svg{width:32px;height:32px}.dnm{font-size:19px}.hbg{position:fixed;top:10px;left:10px;z-index:80;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(14,14,20,.8);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}#chbtn,#acbtn{display:none!important}@media(min-width:900px){#drw,#drwo,.hbg{display:none!important}}";
+  var st=document.createElement("style");st.textContent="#drwo{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:900}#drw{position:fixed;top:0;bottom:0;right:0;width:min(84vw,340px);background:#151b26;z-index:901;transform:translateX(105%);transition:transform .25s;overflow-y:auto;direction:rtl;padding:14px 0 60px}body.dro #drwo{opacity:1;pointer-events:auto}body.dro #drw{transform:none}.dr,.dg summary{display:flex;align-items:center;gap:18px;width:100%;background:none;border:0;color:#e8eaf0;font:inherit;font-size:17px;padding:14px 22px;text-align:right;cursor:pointer;list-style:none}.dg summary::-webkit-details-marker{display:none}.dr small,.dg summary small{margin-right:auto;opacity:.6;font-size:13px}.dr.on{background:rgba(124,140,255,.2);color:#c3cbff}.dr.sub{padding:11px 62px 11px 22px;font-size:15px}.dv{height:1px;background:rgba(255,255,255,.12);margin:8px 0}.dsec{padding:6px 22px;opacity:.6;font-size:13px}.dh{display:flex;align-items:center;gap:14px;padding:18px 22px 14px}.dav{width:56px;height:56px;border-radius:50%;background:#2a3344;display:flex;align-items:center;justify-content:center;color:#9aa4b8}.dav svg{width:32px;height:32px}.dnm{font-size:19px}.hbg{position:fixed;top:10px;left:10px;z-index:80;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(14,14,20,.8);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}#chbtn,#acbtn{display:none!important}@media(min-width:900px){#drw,#drwo,.hbg{display:none!important}}";
   document.head.appendChild(st);
   var o=document.createElement("div");o.id="drwo";o.onclick=drwClose;var d=document.createElement("aside");d.id="drw";var b=document.createElement("button");b.className="hbg";b.innerHTML=drwIc(IC.grid.replace(/<path[^>]*>/,'<path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/>'));b.onclick=drwOpen;
   document.body.appendChild(o);document.body.appendChild(d);document.body.appendChild(b);
@@ -2767,6 +2768,57 @@ function rpRestore(){var r=RPS;if(!r)return;[0,50,200,500,1000,1800].forEach(fun
 var _arp=addRP;addRP=function(n){rpSave();var m=RP.list[n];if(!m)return;var f=function(){rpCards();rpRestore()};f.keep=true;askAdd(m,RP.cat,f)};
 var _re=rpEdit;rpEdit=function(id,host){if(!host)rpSave();_re(id,host)};
 var _ss=setSt;setSt=function(id,k){_ss(id,k);if(!RCUR)rpRestore()};
+/* v61: أخبار تلقائية + تريلر */
+var NEWS=[],NT=0,NBUSY=false,NOPEN=true;
+try{var nc=JSON.parse(localStorage.getItem("news_cache")||"null");if(nc){NEWS=nc.l||[];NT=nc.t||0}}catch(e){}
+function nRel(d,today){var n=Math.round((new Date(d)-new Date(today))/864e5);return n===0?"النهارده":n===1?"بكرة":n>1?"بعد "+n+" يوم":"من "+(-n)+" يوم"}
+async function newsOne(i,today){
+  var mv=isMovie(i.cat),tid=i.tid||await resolveTid(i);if(!tid)return[];
+  var d=await tmj((mv?"movie/":"tv/")+tid),r=[],base={id:i.id,title:i.title};
+  if(mv){var rd=d.release_date||"";if(rd>today)r.push(Object.assign({},base,{d:rd,txt:"الفيلم هينزل"}));return r}
+  var ne=d.next_episode_to_air,le=d.last_episode_to_air,follow=i.status==="watching"||i.status==="resume"||i.wait;
+  if(le&&le.air_date&&follow&&(new Date(today)-new Date(le.air_date))/864e5<=10&&le.air_date<=today)r.push(Object.assign({},base,{d:le.air_date,txt:"نزلت حلقة "+le.episode_number+" (موسم "+le.season_number+")"}));
+  if(ne)r.push(Object.assign({},base,{d:ne.air_date||"",txt:(ne.episode_number===1?"موسم "+ne.season_number+" هيبدأ":"الحلقة "+ne.episode_number+" (موسم "+ne.season_number+") هتنزل")}));
+  else if(i.wait&&d.status==="Returning Series")r.push(Object.assign({},base,{d:"",txt:"لسه مفيش ميعاد للموسم الجاي"}));
+  else if((d.first_air_date||"")>today)r.push(Object.assign({},base,{d:d.first_air_date,txt:"هيبدأ"}));
+  return r;
+}
+async function newsRun(force){
+  if(VIEW||NBUSY||!tok())return;if(!force&&Date.now()-NT<120000)return;NBUSY=true;
+  var today=new Date().toISOString().slice(0,10),q=S.items.filter(function(i){return !isBook(i.cat)&&grp(i.cat)!=="an"&&grp(i.cat)!=="mh"&&(isTv(i.cat)||isMovie(i.cat))&&(i.status==="watching"||i.status==="resume"||i.status==="later"||i.wait)}).slice(0,60),out=[];
+  try{
+    for(var k=0;k<q.length;k+=6)await Promise.all(q.slice(k,k+6).map(function(i){return newsOne(i,today).then(function(r){out=out.concat(r)},function(){})}));
+    out.sort(function(a,b){return (a.d||"9999").localeCompare(b.d||"9999")});
+    NEWS=out;NT=Date.now();localStorage.setItem("news_cache",JSON.stringify({t:NT,l:out}));
+  }catch(e){}
+  NBUSY=false;newsDraw();
+}
+function newsDraw(){
+  var b=$("newsb");if(!b)return;
+  if(VIEW||topView||charView||dinView||actView||!NEWS.length){b.innerHTML="";return}
+  var today=new Date().toISOString().slice(0,10);
+  b.innerHTML='<details class="nws"'+(NOPEN?' open':'')+' ontoggle="NOPEN=this.open"><summary>'+drwIc(IC.bell)+' الأخبار ('+NEWS.length+')</summary>'+NEWS.slice(0,14).map(function(n){
+    return '<div class="nr"><div onclick="showItem(\''+n.id+'\')" style="cursor:pointer"><b>'+esc(n.title)+'</b><div class="mut">'+esc(n.txt)+(n.d?' · <bdi>'+n.d+'</bdi> ('+nRel(n.d,today)+')':'')+'</div></div><button class="b" onclick="trlItem(\''+n.id+'\')">▶ تريلر</button></div>'}).join("")+'</details>';
+}
+async function trlGo(kind,tid,it){
+  ipDlg('<p class="mut">بدوّر على التريلر...</p>');
+  try{
+    if(!tid&&it)tid=await resolveTid(it);if(!tid)throw new Error("مش لاقي العمل على TMDB");
+    var j=await tmj(kind+"/"+tid+"/videos?language=en-US&include_video_language=en,ar,null"),v=(j.results||[]).filter(function(x){return x.site==="YouTube"}).sort(function(a,b){var s=function(x){return (x.type==="Trailer"?0:x.type==="Teaser"?2:4)+(x.official?0:1)};return s(a)-s(b)})[0];
+    if(!v)throw new Error("مفيش تريلر متاح لده على TMDB");
+    ipDlg('<b>'+esc(it?it.title:"")+'</b><div style="position:relative;padding-top:56.25%;margin:10px 0"><iframe src="https://www.youtube-nocookie.com/embed/'+v.key+'?autoplay=1&rel=0" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div><div class="row"><a class="b" href="https://www.youtube.com/watch?v='+v.key+'" target="_blank" rel="noopener">فتح في يوتيوب</a><button class="b" onclick="trlClose()">إغلاق</button></div>');
+  }catch(e){ipDlg('<p>'+esc(e.message)+'</p><button class="b" onclick="trlClose()">إغلاق</button>')}
+}
+function trlClose(){var d=document.getElementById("pickdlg");if(d)d.innerHTML="";closeAdd()}
+function trlItem(id){var it=S.items.find(function(x){return x.id===id});if(it)trlGo(isMovie(it.cat)?"movie":"tv",it.tid,it)}
+function trlBtn(id){var it=S.items.find(function(x){return x.id===id}),b=$("dirbx");if(!it||!b||isBook(it.cat)||grp(it.cat)==="an"||grp(it.cat)==="mh"||!(isTv(it.cat)||isMovie(it.cat)))return;
+  if(b.previousElementSibling&&b.previousElementSibling.id==="trb")return;b.insertAdjacentHTML("beforebegin",'<button class="b" id="trb" style="margin:6px 4px 6px 0" onclick="trlItem(\''+id+'\')">▶ التريلر</button>')}
+var _si4=showItem;showItem=function(){var r=_si4.apply(this,arguments);trlBtn(arguments[0]);return r};
+var _r4=render;render=function(){var r=_r4.apply(this,arguments);newsDraw();return r};
+(function(){var st=document.createElement("style");st.textContent=".nws{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:4px 14px;margin:10px 0}.nws summary{cursor:pointer;padding:10px 0;font-weight:700;display:flex;align-items:center;gap:8px;list-style:none}.nws summary::-webkit-details-marker{display:none}.nr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--bd)}";document.head.appendChild(st)})();
+document.addEventListener("visibilitychange",function(){if(!document.hidden)newsRun()});
+if(!VIEW){goGroup("en")}
+newsDraw();setTimeout(newsRun,700);
 </script>
 </body>
 </html>
