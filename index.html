@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تقييماتي</title>
+<title>كادر</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0b0f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="تقييماتي">
+<meta name="apple-mobile-web-app-title" content="كادر">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -317,7 +317,7 @@ function badge(v){return '<span class="bd" style="background:'+col(v)+'">'+v.toF
 function openOv(h){var m=$("menu");m.innerHTML=h;m.style.display="block";m.scrollTop=0}
 function closeOv(){$("menu").style.display="none"}
 function openMenu(){
-  var L=[["الإعداد (الاسم والمفتاح والاشتراكات)","openSetup()"],["المعايير","editCrit()"],["ظبط المعايير (مقترح جديد)","applyNewCrit()"],["معايير الشخصيات","editCharCrit()"],["معايير الحلقات","editEpCrit()"],["تصدير للـ AI (من غير ملاحظات)","aiExport(false)"],["تصدير للـ AI (كامل)","aiExport(true)"],["رابط مشاهدة (من غير ملاحظات)","shareLink(false)"],["رابط مشاهدة (كامل)","shareLink(true)"],["اسمي","editName()"],["اقتراحات","openRecsPage()"],["مفتاح Google Books (اختياري)","setGbKey()"],["مفتاح OMDb (تقييمات IMDb وRotten Tomatoes)","setOmdbKey()"],["اختبار الاتصال","diagNet()"],["تحديث المواسم والحلقات لكل الأعمال","syncAllSeasons()"],["إصلاح الأسماء (إنجليزي)","fixTitles()"],["الأنواع","openGenres()"],["أماكن المشاهدة","openWhereAll(false)"],["اشتراكاتي","editSubs()"],["مفتاح TMDB","setTok()"],["مزامنة بين الأجهزة","sync()"],["دمج بيانات من جهاز تاني","impMerge()"],["تصدير","exp()"],["استيراد (بيستبدل)","imp()"]];
+  var L=[["الإعداد (الاسم والمفتاح والاشتراكات)","openSetup()"],["IPTV (إعداد واختبار)","iptvSetup()"],["المعايير","editCrit()"],["ظبط المعايير (مقترح جديد)","applyNewCrit()"],["معايير الشخصيات","editCharCrit()"],["معايير الحلقات","editEpCrit()"],["تصدير للـ AI (من غير ملاحظات)","aiExport(false)"],["تصدير للـ AI (كامل)","aiExport(true)"],["رابط مشاهدة (من غير ملاحظات)","shareLink(false)"],["رابط مشاهدة (كامل)","shareLink(true)"],["اسمي","editName()"],["اقتراحات","openRecsPage()"],["مفتاح Google Books (اختياري)","setGbKey()"],["مفتاح OMDb (تقييمات IMDb وRotten Tomatoes)","setOmdbKey()"],["اختبار الاتصال","diagNet()"],["تحديث المواسم والحلقات لكل الأعمال","syncAllSeasons()"],["إصلاح الأسماء (إنجليزي)","fixTitles()"],["الأنواع","openGenres()"],["أماكن المشاهدة","openWhereAll(false)"],["اشتراكاتي","editSubs()"],["مفتاح TMDB","setTok()"],["مزامنة بين الأجهزة","sync()"],["دمج بيانات من جهاز تاني","impMerge()"],["تصدير","exp()"],["استيراد (بيستبدل)","imp()"]];
   openOv('<div class="ovt"><b>القائمة</b><button class="b" onclick="closeOv()">✕</button></div><div class="mi">'+L.map(function(x){return '<button class="b" onclick="closeOv();'+x[1]+'">'+x[0]+'</button>'}).join("")+'</div>');
 }
 function singleEps(s){var l=(s.episodes||[]).filter(function(e){return epScore(e)!=null});return l.length?'<h3>الحلقات · المتوسط '+epAvg(s).toFixed(1)+'</h3><div class="card">'+l.map(function(e){return '<div class="mut">حلقة '+e.n+(e.name?' · '+esc(e.name):'')+' — <b>'+epScore(e).toFixed(1)+'</b></div>'}).join("")+'</div>':''}
@@ -1498,7 +1498,7 @@ var BN={jp:["🎌","ياباني","مسلسلات وأفلام يابانية (�
 function subsOf(g){if(g==="bk")return [["bka","عربي"],["bke","أجنبي"]];if(g==="dn"){dnInit();return S.dn.secs.map(function(c){return ["dn:"+c.id,dnTheme(c.id).ic+" "+c.name]})}var s=[[g,g==="mh"?"منهوا":isBook(g)?"كتب":"مسلسلات"]];if(hasMovies(g))s.push([g+"_m","أفلام"]);if(g==="ar")s.push(["ar_p","مسرحيات"]);if(g==="en"){s.push(["cn","أنيميشن (مسلسلات)"]);s.push(["cn_m","أنيميشن (أفلام)"])}return s}
 function renderSide(){
   var m=dinView?"din":charView?"chars":topView?"top":"works";
-  var h='<div class="logo">'+nameHtml()+'<small>نسخة 58</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
+  var h='<div class="logo">'+nameHtml()+'<small>نسخة 59</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
   GROUPS.forEach(function(G){
     var b=BN[G.id],isD=G.id==="dn",subs=subsOf(G.id);
     var cnt=function(id){if(String(id).indexOf("dn:")===0){var sid=id.slice(3);return S.dn.sh.filter(function(x){return x.sec===sid}).length}return S.items.filter(function(i){return i.cat===id}).length};
@@ -2211,7 +2211,7 @@ function aiCopy(){var t=$("aitx").value;if(navigator.clipboard)navigator.clipboa
 
 function nameHtml(){
   var n=S.owner;
-  return '<div class="hl">'+(n?'قايمة':'◆ تقييماتي')+'</div>'+(n?'<div class="nm"'+(VIEW?'':' onclick="editName()"')+'>'+esc(n)+'</div>':(VIEW?'':'<div class="mut" style="cursor:pointer" onclick="editName()">اضغط هنا واكتب اسمك</div>'))+'<div class="orn">✦ ━━━ ✦</div>';
+  return '<div class="hl">'+(n?'قايمة':'<svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-4px;margin-left:6px"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7l1.5 3.3 3.5.4-2.6 2.4.7 3.5-3.1-1.8-3.1 1.8.7-3.5L7 10.7l3.5-.4z" fill="#ffc93c"/></svg>كادر')+'</div>'+(n?'<div class="nm"'+(VIEW?'':' onclick="editName()"')+'>'+esc(n)+'</div>':(VIEW?'':'<div class="mut" style="cursor:pointer" onclick="editName()">اضغط هنا واكتب اسمك</div>'))+'<div class="orn">✦ ━━━ ✦</div>';
 }
 function renderHdr(){var h=$("hdr");if(h)h.innerHTML=nameHtml()+(VIEW?"":'<button class="b p" style="margin-top:8px;font-size:13px" onclick="openSetup()">'+((tok()&&S.owner)?"⚙ الإعداد":"🔑 تسجيل الدخول")+"</button>");document.title=S.owner?"قايمة "+S.owner:"تقييماتي"}
 function editName(){if(VIEW)return;var n=prompt("اكتب اسمك (هيظهر على قايمتك وعلى رابط المشاهدة)",S.owner||"");if(n===null)return;S.owner=n.trim().slice(0,30);save();render()}
@@ -2678,6 +2678,52 @@ function lkAdd(id,n){
 }
 function lkDel(id,n){var it=S.items.find(function(x){return x.id===id});if(!it||!it.links)return;it.links.splice(n,1);save();delete COLL[id];loadColl(id)}
 var _lc=loadColl;loadColl=async function(id){await _lc(id);lkFoot(id)};
+/* v59: IPTV + ربط أسلس */
+function ipCfg(){try{return JSON.parse(localStorage.getItem("iptv_cfg")||"{}")}catch(e){return{}}}
+function ipN(t){return String(t||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"")}
+function ipUrl(c,q){var u=c.host.replace(/\/+$/,"")+"/player_api.php?username="+encodeURIComponent(c.user)+"&password="+encodeURIComponent(c.pass)+(q?"&"+q:"");return c.proxy?c.proxy.replace(/\/+$/,"")+"/?u="+encodeURIComponent(u):u}
+async function ipGet(q){var r=await fetch(ipUrl(ipCfg(),q));if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+function ipDlg(h){var d=document.getElementById("pickdlg");if(!d){d=document.createElement("div");d.id="pickdlg";document.body.appendChild(d)}
+  d.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px";
+  d.innerHTML='<div style="background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;max-width:400px;width:100%;max-height:85vh;overflow:auto">'+h+'</div>'}
+function iptvSetup(){var c=ipCfg(),f=function(id,ph,v,t){return '<input type="'+(t||"text")+'" id="'+id+'" placeholder="'+ph+'" value="'+esc(v||"")+'" style="width:100%;margin:4px 0" autocomplete="off">'};
+  ipDlg('<b>إعداد IPTV</b><div class="mut" style="margin:4px 0">بيتخزن على الجهاز ده بس ومش بيتزامن.</div>'+f("ip_h","السيرفر مثلاً http://example.com:8080",c.host)+f("ip_u","اليوزر",c.user)+f("ip_p","الباسورد",c.pass,"password")+f("ip_x","رابط الوسيط Worker (اختياري)",c.proxy)
+  +'<select id="ip_pl" style="width:100%;margin:4px 0"><option value="android"'+(c.player==="android"?" selected":"")+'>أندرويد: افتح في VLC</option><option value="ios"'+(c.player==="ios"?" selected":"")+'>آيفون: افتح في VLC</option><option value="copy"'+(c.player==="copy"?" selected":"")+'>انسخ الرابط بس</option></select>'
+  +'<div id="ipo" class="mut" style="margin:6px 0;white-space:pre-wrap"></div><div class="row"><button class="b p" onclick="ipSave()">حفظ</button><button class="b" onclick="ipTest()">اختبار الاتصال</button><button class="b" onclick="closeAdd()">إغلاق</button></div>')}
+function ipSave(q){var c={host:$("ip_h").value.trim(),user:$("ip_u").value.trim(),pass:$("ip_p").value,proxy:$("ip_x").value.trim(),player:$("ip_pl").value};localStorage.setItem("iptv_cfg",JSON.stringify(c));if(!q)$("ipo").textContent="اتحفظ.";IPC=null}
+async function ipTest(){ipSave(true);var c=ipCfg(),o=$("ipo");if(!c.host||!c.user){o.textContent="اكتب السيرفر واليوزر والباسورد.";return}
+  var w=(location.protocol==="https:"&&c.host.indexOf("http://")===0&&!c.proxy)?"⚠ الموقع https والسيرفر http، المتصفح غالباً هيمنع الطلب.\n":"";o.textContent=w+"بجرّب...";
+  try{var j=await ipGet(""),u=j&&j.user_info;o.textContent=w+(u?"✅ اشتغل. الحالة: "+u.status+" · الاتصالات المسموحة: "+u.max_connections+(u.exp_date?" · بينتهي: "+new Date(u.exp_date*1000).toLocaleDateString():""):"الرد مش شكل Xtream.")}
+  catch(e){o.textContent=w+"❌ فشل: "+e.message+"\nغالباً السيرفر مبيسمحش للمتصفح (CORS) أو http/https. جرّب https أو الوسيط."}}
+var IPC=null;
+function ipBtn(id){var it=S.items.find(function(x){return x.id===id}),b=$("dirbx"),c=ipCfg();if(!it||!b||!c.host||!(isTv(it.cat)||isMovie(it.cat)))return;if(b.previousElementSibling&&b.previousElementSibling.id==="ipb")return;
+  b.insertAdjacentHTML("beforebegin",'<button class="b p" id="ipb" style="margin:6px 0" onclick="ipPlay(\''+id+'\')">▶ شغّل في IPTV</button>')}
+async function ipPlay(id){
+  var it=S.items.find(function(x){return x.id===id}),mv=isMovie(it.cat),k=mv?"vod":"ser";ipDlg('<p class="mut">بدوّر في قايمة IPTV...</p>');
+  try{IPC=IPC||{};if(!IPC[k])IPC[k]=await ipGet("action="+(mv?"get_vod_streams":"get_series"));
+    var ns=[ipN(it.title),ipN(it.orig)].filter(Boolean),r=IPC[k].filter(function(x){var n=ipN(x.name||x.title);return n&&ns.some(function(q){return n.indexOf(q)>=0||q.indexOf(n)>=0})}).slice(0,10);
+    window.IPR=r;ipDlg('<b>'+esc(it.title)+'</b>'+(r.length?r.map(function(x,n){return '<div class="res" onclick="ipPick('+n+','+mv+')"><div><b>'+esc(x.name||x.title)+'</b></div></div>'}).join(""):'<p class="mut">مش لاقيه في قايمتك. ممكن الاسم مختلف (عربي/إنجليزي).</p>')+'<button class="b" onclick="closeAdd()">إغلاق</button>');
+  }catch(e){ipDlg('<p>❌ '+esc(e.message)+'</p><button class="b" onclick="iptvSetup()">الإعداد والاختبار</button>')}
+}
+async function ipPick(n,mv){var x=IPR[n],c=ipCfg(),h=c.host.replace(/\/+$/,"");
+  if(mv){ipOpen(h+"/movie/"+c.user+"/"+c.pass+"/"+x.stream_id+"."+(x.container_extension||"mp4"));return}
+  ipDlg('<p class="mut">بجيب الحلقات...</p>');
+  try{var j=await ipGet("action=get_series_info&series_id="+x.series_id),e=j.episodes||{};window.IPE=[];
+    var html=Object.keys(e).sort(function(a,b){return a-b}).map(function(s){return '<div class="mut" style="margin:8px 0 4px">موسم '+s+'</div><div class="row" style="flex-wrap:wrap;gap:6px">'+e[s].map(function(p){window.IPE.push(h+"/series/"+c.user+"/"+c.pass+"/"+p.id+"."+(p.container_extension||"mp4"));return '<button class="b" onclick="ipOpen(IPE['+(window.IPE.length-1)+'])">'+p.episode_num+'</button>'}).join("")+'</div>'}).join("");
+    ipDlg('<b>'+esc(x.name)+'</b>'+html+'<br><button class="b" onclick="closeAdd()">إغلاق</button>')
+  }catch(er){ipDlg('<p>❌ '+esc(er.message)+'</p><button class="b" onclick="closeAdd()">إغلاق</button>')}}
+function ipOpen(u){var p=ipCfg().player;
+  if(p==="android"){location.href="intent://"+u.replace(/^https?:\/\//,"")+"#Intent;scheme="+(u.indexOf("https")===0?"https":"http")+";action=android.intent.action.VIEW;type=video/*;package=org.videolan.vlc;end"}
+  else if(p==="ios"){location.href="vlc-x-callback://x-callback-url/stream?url="+encodeURIComponent(u)}
+  else{navigator.clipboard.writeText(u).then(function(){alert("اتنسخ الرابط")})}}
+var _si2=showItem;showItem=function(){var r=_si2.apply(this,arguments);ipBtn(arguments[0]);return r};
+/* ربط أسلس: قايمتك الأول + بحث */
+function lkOwn(id,q){var it=S.items.find(function(x){return x.id===id}),n=ipN(q);
+  return S.items.filter(function(o){return o.id!==id&&o.tid&&(isTv(o.cat)||isMovie(o.cat))&&(!n||ipN(o.title).indexOf(n)>=0)}).slice(0,n?10:14).map(function(o){return '<div class="res" onclick="lkAddOwn(\''+id+'\',\''+o.id+'\')">'+(o.img?'<img src="'+esc(o.img)+'">':'<div class="ph"></div>')+'<div><b>'+esc(o.title)+'</b><div class="mut">من قايمتك · '+esc(o.year||"")+'</div></div></div>'}).join("")}
+function lkAddOwn(id,oid){var it=S.items.find(function(x){return x.id===id}),o=S.items.find(function(x){return x.id===oid});if(!it||!o)return;
+  it.links=it.links||[];if(!it.links.some(function(l){return String(l.id)===String(o.tid)&&l.cat===o.cat}))it.links.push({id:o.tid,cat:o.cat,title:o.title,year:o.year,img:o.img,pub:o.pub,rel:"ربط يدوي"});save();delete COLL[id];closeAdd();loadColl(id)}
+var _lo=lkOpen;lkOpen=function(id){_lo(id);var r=$("lkr");if(r)r.innerHTML='<div class="mut" style="margin:4px 0">من قايمتك (دوسة واحدة):</div>'+lkOwn(id,"")};
+var _ls=lkSearch;lkSearch=function(id,q){if(q.trim().length<2){$("lkr").innerHTML='<div class="mut">من قايمتك:</div>'+lkOwn(id,"");return}_ls(id,q);setTimeout(function(){var r=$("lkr");if(r&&q.trim().length>=2)r.insertAdjacentHTML("afterbegin",'<div class="mut">من قايمتك:</div>'+(lkOwn(id,q)||'<div class="mut">—</div>')+'<div class="mut">من TMDB:</div>')},900)};
 </script>
 </body>
 </html>
