@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فهرس</title>
-<link rel="manifest" href="manifest.webmanifest">
+<title>Nook</title>
+<link rel="manifest" href="manifest.webmanifest?v=65">
 <meta name="theme-color" content="#0b0b0f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="فهرس">
+<meta name="apple-mobile-web-app-title" content="Nook">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v3.png">
+<link rel="icon" href="icon-192-v3.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Aref+Ruqaa:wght@700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0e1118;--card:#171b26;--card2:#212737;--tx:#f2f2f5;--mut:#8f98ad;--ac:#7c8cff;--bd:#2a3144}
@@ -205,6 +205,7 @@ body[data-cat="bka"] .banner,body[data-cat="bke"] .banner{background-image:repea
 <h1 id="hdr"></h1>
 <div class="mut" id="sync"></div>
 <div id="banner"></div>
+<div id="cbar"></div>
 <div id="newsb"></div>
 <div class="tabs" id="tabs"></div>
 <div class="tabs" id="subt" style="margin-top:8px"></div>
@@ -381,7 +382,7 @@ function render(){
       return '<div class="rk" onclick="showItem(\''+i.id+'\')"><span class="rn'+(n<3?' g'+n:'')+'">'+(n+1)+'</span>'+(i.img?'<img src="'+esc(i.img)+'">':'<div class="tn"></div>')+'<div style="flex:1"><b>'+esc(i.title)+'</b><div class="mut">'+esc(i.year)+'</div></div>'+(i.ov!=null?badge(i.ov):'')+'</div>'}).join("");
   }else{
     $("list").innerHTML='<div class="grid">'+items.map(function(i){var has=hasR(i);
-      return '<div class="pc" onclick="showItem(\''+i.id+'\')"><div class="po">'+(i.img?'<img loading="lazy" src="'+esc(i.img)+'">':'<div class="pn">'+esc((i.title||"?").charAt(0))+'</div>')+(i.ov!=null?badge(i.ov):'')+likeMark(i)+netLogos(i)+'</div>'+titleHtml(i,"div","pt")+tvTags(i)+'<div class="mut">'+esc(i.year)+(i.year?' · ':'')+stName(i.status,i.cat)+(i.wait?' · ⏳ بستنى الجديد':'')+'</div></div>'}).join("")+'</div>';
+      return '<div class="pc" onclick="showItem(\''+i.id+'\')"><div class="po">'+(i.img?'<img loading="lazy" src="'+esc(i.img)+'">':'<div class="pn">'+esc((i.title||"?").charAt(0))+'</div>')+(i.ov!=null?badge(i.ov):'')+likeMark(i)+netLogos(i)+awTag(i)+'</div>'+titleHtml(i,"div","pt")+tvTags(i)+'<div class="mut">'+esc(i.year)+(i.year?' · ':'')+stName(i.status,i.cat)+(i.wait?' · ⏳ بستنى الجديد':'')+'</div></div>'}).join("")+'</div>';
   }
 }
 function netLogos(i){
@@ -665,7 +666,7 @@ function rpCards(){
   var b=$("rpl");if(!b)return;
   b.innerHTML=RP.list.length?'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px">'+RP.list.map(function(m,n){
     var own=ownedOf({id:m.id,title:m.title,year:m.year},RP.cat);
-    return '<div><div class="po"'+(own?' onclick="rpOpen(\''+own.id+'\')"':'')+'>'+(m.img?'<img src="'+esc(m.img)+'">':'<div class="pn">'+esc(m.title.charAt(0))+'</div>')+(own&&own.ov!=null?badge(own.ov):m.pub!=null?badge(m.pub):'')+'</div><div class="pt" style="font-size:12px">'+esc(m.title)+'</div><div class="mut" style="font-size:11px">'+esc(m.year)+(m.anime?' · أنمي':'')+'</div>'+(own?'<button class="b p" style="padding:4px 8px;font-size:12px" onclick="rpEdit(\''+own.id+'\')">✓ '+esc(stName(own.status,own.cat))+' ✎</button>':'<button class="b" style="padding:4px 8px;font-size:12px" onclick="addRP('+n+')">＋ إضافة</button>')+'</div>';
+    return '<div><div class="po"'+(own?' onclick="rpOpen(\''+own.id+'\')"':' onclick="peekAt('+pkAdd(m,RP.cat,function(){rpBack()})+')"')+'>'+(m.img?'<img src="'+esc(m.img)+'">':'<div class="pn">'+esc(m.title.charAt(0))+'</div>')+(own&&own.ov!=null?badge(own.ov):m.pub!=null?badge(m.pub):'')+'</div><div class="pt" style="font-size:12px">'+esc(m.title)+'</div><div class="mut" style="font-size:11px">'+esc(m.year)+(m.anime?' · أنمي':'')+'</div>'+(own?'<button class="b p" style="padding:4px 8px;font-size:12px" onclick="rpEdit(\''+own.id+'\')">✓ '+esc(stName(own.status,own.cat))+' ✎</button>':'<button class="b" style="padding:4px 8px;font-size:12px" onclick="addRP('+n+')">＋ إضافة</button>')+'</div>';
   }).join("")+'</div>':'';
   var mb=$("rpm");if(mb)mb.innerHTML=RP.busy?'<span class="mut">بدوّر...</span>':RP.list.length&&RP.more?'<button class="b" onclick="loadRecsPage(true)">المزيد</button>':'';
 }
@@ -675,7 +676,7 @@ async function loadRecsPage(more){
   RP.busy=true;rpCards();
   try{
     if(isTv(c)&&!tok())throw new Error("حط مفتاح TMDB من القائمة الأول");
-    while(got<24&&tries<10&&RP.more){
+    while(got<40&&tries<16&&RP.more){
       tries++;RP.page++;
       var items=[];
       if(isBook(c)){
@@ -686,12 +687,12 @@ async function loadRecsPage(more){
         items=bl.filter(function(m){return m.img});
       }else if(isTv(c)){
         var mv=isMovie(c),top=RP.sort==="top";
-        var u="https://api.themoviedb.org/3/discover/"+(mv?"movie":"tv")+"?language="+(grp(c)==="ar"?"ar":"en-US")+"&page="+RP.page+"&sort_by="+(top?"vote_average.desc":"popularity.desc")+"&vote_count.gte="+(top?(grp(c)==="ar"?5:(grp(c)==="kr"||grp(c)==="jp")?40:300):(grp(c)==="ar"?1:20))+(grp(c)==="cn"?"&with_genres="+(RP.gen?RP.gen+",16":"16"):RP.gen?"&with_genres="+RP.gen:"")+(grp(c)==="kr"?"&with_original_language=ko":grp(c)==="jp"?"&with_original_language=ja&without_genres=16":grp(c)==="ar"?"&with_original_language=ar":"");
+        var u="https://api.themoviedb.org/3/discover/"+(mv?"movie":"tv")+"?language="+(grp(c)==="ar"?"ar":"en-US")+"&page="+RP.page+"&sort_by="+(top?"vote_average.desc":"popularity.desc")+"&vote_count.gte="+(top?(grp(c)==="ar"?10:(grp(c)==="kr"||grp(c)==="jp")?400:2000):(grp(c)==="ar"?3:(grp(c)==="kr"||grp(c)==="jp")?100:150))+(grp(c)==="cn"?"&with_genres="+(RP.gen?RP.gen+",16":"16"):RP.gen?"&with_genres="+RP.gen:"")+(grp(c)==="kr"?"&with_original_language=ko":grp(c)==="jp"?"&with_original_language=ja&without_genres=16":grp(c)==="ar"?"&with_original_language=ar":"");
         var r=await fetch(u,{headers:{Authorization:"Bearer "+tok()}});
         if(!r.ok)throw new Error("TMDB "+r.status);
         var j=await r.json();
         RP.more=RP.page<(j.total_pages||1);
-        items=(j.results||[]).filter(function(x){return catOk(c,x)}).map(function(x){return {id:x.id,title:x.name||x.title,year:(x.first_air_date||x.release_date||"").slice(0,4),img:x.poster_path?"https://image.tmdb.org/t/p/w154"+x.poster_path:"",pub:x.vote_count?Math.round(x.vote_average*10)/10:null,anime:isAnimeT(x)}});
+        items=(j.results||[]).filter(function(x){return catOk(c,x)&&!(x.genre_ids||[]).some(function(g){return [10764,10767,10766,10763].indexOf(g)>=0})&&(x.first_air_date||x.release_date||"9999")>="1990"}).map(function(x){return {id:x.id,title:x.name||x.title,year:(x.first_air_date||x.release_date||"").slice(0,4),img:x.poster_path?"https://image.tmdb.org/t/p/w154"+x.poster_path:"",pub:x.vote_count?Math.round(x.vote_average*10)/10:null,anime:isAnimeT(x)}});
       }else{
         var g=grp(c),type=g==="an"?"ANIME":"MANGA",extra=g==="mh"?",countryOfOrigin:KR":c==="an_m"?",format:MOVIE":",format_not:MOVIE";
         var gq='query($p:Int,$g:String){Page(page:$p,perPage:30){pageInfo{hasNextPage}media(type:'+type+extra+',isAdult:false,genre:$g,sort:['+(RP.sort==="top"?"SCORE_DESC":"POPULARITY_DESC")+']){id title{romaji english}coverImage{medium}averageScore startDate{year}}}}';
@@ -1499,7 +1500,7 @@ var BN={jp:["🎌","ياباني","مسلسلات وأفلام يابانية (�
 function subsOf(g){if(g==="bk")return [["bka","عربي"],["bke","أجنبي"]];if(g==="dn"){dnInit();return S.dn.secs.map(function(c){return ["dn:"+c.id,dnTheme(c.id).ic+" "+c.name]})}var s=[[g,g==="mh"?"منهوا":isBook(g)?"كتب":"مسلسلات"]];if(hasMovies(g))s.push([g+"_m","أفلام"]);if(g==="ar")s.push(["ar_p","مسرحيات"]);if(g==="en"){s.push(["cn","أنيميشن (مسلسلات)"]);s.push(["cn_m","أنيميشن (أفلام)"])}return s}
 function renderSide(){
   var m=dinView?"din":charView?"chars":topView?"top":"works";
-  var h='<div class="logo">'+nameHtml()+'<small>نسخة 63</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
+  var h='<div class="logo">'+nameHtml()+'<small>نسخة 65</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
   GROUPS.forEach(function(G){
     var b=BN[G.id],isD=G.id==="dn",subs=subsOf(G.id);
     var cnt=function(id){if(String(id).indexOf("dn:")===0){var sid=id.slice(3);return S.dn.sh.filter(function(x){return x.sec===sid}).length}return S.items.filter(function(i){return i.cat===id}).length};
@@ -2041,7 +2042,7 @@ async function loadRecs(id){
     var out=await recsOf(it);b=$("rcb");if(!b)return;
     b.innerHTML=out.length?'<div style="display:flex;gap:10px;overflow-x:auto;padding:4px 0">'+out.map(function(m,n){
       var have=haveWork(it.cat,m),own=have?ownedOf({id:m.id,title:m.title,year:m.year},it.cat):null;
-      return '<div style="flex:none;width:98px"><div class="po"'+(own?' onclick="recOpen(\''+own.id+'\',\''+id+'\')"':'')+'>'+(m.img?'<img src="'+esc(m.img)+'">':'<div class="pn">'+esc(m.title.charAt(0))+'</div>')+(m.pub!=null?badge(m.pub):'')+'</div><div class="pt" style="font-size:12px">'+esc(m.title)+'</div><div class="mut" style="font-size:11px">'+esc(m.year)+(m.anime?' · أنمي':'')+'</div>'+(have?(own?'<button class="b p" style="padding:4px 8px;font-size:12px" onclick="rpEdit(\''+own.id+'\',\''+id+'\')">✓ '+esc(stName(own.status,own.cat))+' ✎</button>':'<div class="mut" style="font-size:11px">في قايمتك</div>'):'<button class="b" style="padding:4px 8px;font-size:12px" onclick="addRec(\''+id+'\','+n+')">＋ إضافة</button>')+'</div>';
+      return '<div style="flex:none;width:98px"><div class="po"'+(own?' onclick="recOpen(\''+own.id+'\',\''+id+'\')"':' onclick="peekAt('+pkAdd(m,it.cat,function(){showItem(id)})+')"')+'>'+(m.img?'<img src="'+esc(m.img)+'">':'<div class="pn">'+esc(m.title.charAt(0))+'</div>')+(m.pub!=null?badge(m.pub):'')+'</div><div class="pt" style="font-size:12px">'+esc(m.title)+'</div><div class="mut" style="font-size:11px">'+esc(m.year)+(m.anime?' · أنمي':'')+'</div>'+(have?(own?'<button class="b p" style="padding:4px 8px;font-size:12px" onclick="rpEdit(\''+own.id+'\',\''+id+'\')">✓ '+esc(stName(own.status,own.cat))+' ✎</button>':'<div class="mut" style="font-size:11px">في قايمتك</div>'):'<button class="b" style="padding:4px 8px;font-size:12px" onclick="addRec(\''+id+'\','+n+')">＋ إضافة</button>')+'</div>';
     }).join("")+'</div><div class="mut" style="font-size:11px">الأرقام تقييم الناس، مش تقييمك.</div>':'<span class="mut">مفيش ترشيحات متاحة.</span>';
   }catch(e){b=$("rcb");if(b)b.innerHTML='<span class="mut">'+esc(e.message)+'</span>'}
 }
@@ -2106,7 +2107,7 @@ function genresHtml(){
   if(!GSEL||!map[GSEL])GSEL=names[0]||"";
   var list=(map[GSEL]||[]).slice().sort(function(a,b){return avg(b)-avg(a)});
   return '<div class="tabs" style="flex-wrap:wrap">'+names.map(function(g){return '<button class="tab'+(g===GSEL?' on':'')+'" onclick="GSEL=\''+g.replace(/'/g,"")+'\';$(\'gbody\').innerHTML=genresHtml()">'+esc(g)+' ('+map[g].length+')</button>'}).join("")+'</div>'+
-  (list.length?'<div class="grid">'+list.map(function(i){var has=hasR(i);return '<div class="pc" onclick="showItem(\''+i.id+'\')"><div class="po">'+(i.img?'<img loading="lazy" src="'+esc(i.img)+'">':'<div class="pn">'+esc((i.title||"?").charAt(0))+'</div>')+(i.ov!=null?badge(i.ov):'')+likeMark(i)+netLogos(i)+'</div>'+titleHtml(i,"div","pt")+tvTags(i)+'<div class="mut">'+esc(cats_name(i.cat))+'</div></div>'}).join("")+'</div>':'<p class="mut">مفيش أعمال.</p>');
+  (list.length?'<div class="grid">'+list.map(function(i){var has=hasR(i);return '<div class="pc" onclick="showItem(\''+i.id+'\')"><div class="po">'+(i.img?'<img loading="lazy" src="'+esc(i.img)+'">':'<div class="pn">'+esc((i.title||"?").charAt(0))+'</div>')+(i.ov!=null?badge(i.ov):'')+likeMark(i)+netLogos(i)+awTag(i)+'</div>'+titleHtml(i,"div","pt")+tvTags(i)+'<div class="mut">'+esc(cats_name(i.cat))+'</div></div>'}).join("")+'</div>':'<p class="mut">مفيش أعمال.</p>');
 }
 function cats_name(id){var c=S.cats.find(function(x){return x.id===id});return c?c.name:id}
 async function openGenres(){
@@ -2212,9 +2213,9 @@ function aiCopy(){var t=$("aitx").value;if(navigator.clipboard)navigator.clipboa
 
 function nameHtml(){
   var n=S.owner;
-  return '<div class="hl">'+(n?'قايمة':'<svg viewBox="0 0 24 24" width="24" height="24" style="vertical-align:-5px;margin-left:6px"><rect x="3" y="7" width="4" height="13" rx="1" fill="currentColor"/><rect x="9" y="3" width="4.500" height="17" rx="1" fill="#ffc93c"/><rect x="15.500" y="8" width="4" height="12" rx="1" fill="currentColor" transform="rotate(11 17.500 20)"/><path d="M2 21.500h20" stroke="currentColor" stroke-width="1.600"/></svg>فهرس')+'</div>'+(n?'<div class="nm"'+(VIEW?'':' onclick="editName()"')+'>'+esc(n)+'</div>':(VIEW?'':'<div class="mut" style="cursor:pointer" onclick="editName()">اضغط هنا واكتب اسمك</div>'))+'<div class="orn">✦ ━━━ ✦</div>';
+  return '<div class="hl">'+(n?'قايمة':'<svg viewBox="0 0 24 24" width="24" height="24" style="vertical-align:-5px;margin-left:6px"><path d="M5 20V5l14 15V5" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.800" cy="8" r="1.700" fill="#ffc93c"/></svg>Nook')+'</div>'+(n?'<div class="nm"'+(VIEW?'':' onclick="editName()"')+'>'+esc(n)+'</div>':(VIEW?'':'<div class="mut" style="cursor:pointer" onclick="editName()">اضغط هنا واكتب اسمك</div>'))+'<div class="orn">✦ ━━━ ✦</div>';
 }
-function renderHdr(){var h=$("hdr");if(h)h.innerHTML=nameHtml()+(VIEW?"":'<button class="b p" style="margin-top:8px;font-size:13px" onclick="openSetup()">'+((tok()&&S.owner)?"⚙ الإعداد":"🔑 تسجيل الدخول")+"</button>");document.title=S.owner?"قايمة "+S.owner:"فهرس"}
+function renderHdr(){var h=$("hdr");if(h)h.innerHTML=nameHtml()+(VIEW?"":'<button class="b p" style="margin-top:8px;font-size:13px" onclick="openSetup()">'+((tok()&&S.owner)?"⚙ الإعداد":"🔑 تسجيل الدخول")+"</button>");document.title=S.owner?"قايمة "+S.owner:"Nook"}
 function editName(){if(VIEW)return;var n=prompt("اكتب اسمك (هيظهر على قايمتك وعلى رابط المشاهدة)",S.owner||"");if(n===null)return;S.owner=n.trim().slice(0,30);save();render()}
 function stopAuto(i){var ss=i.seasons||[];for(var k=ss.length-1;k>=0;k--){var sn=ss[k].seen||[];if(sn.length){var m=Math.max.apply(null,sn);return (ss.length>1?ss[k].name+" ":"")+"حلقة "+m}}return "—"}
 
@@ -2580,7 +2581,7 @@ function actType(q){
 function noSelf(x){return x.character&&x.character.indexOf("Self")<0&&!(x.genre_ids||[]).some(function(g){return [99,10763,10764,10767].indexOf(g)>=0})}
 async function openActor(id,k,from){if(k)ACK=k;AFROM=from||null;
   var today=new Date().toISOString().slice(0,10);
-  openOv('<div class="ovt">'+(AFROM?'<button class="b" onclick="'+(AFROM==="rp"?'rpBack()':'showItem(\''+AFROM+'\')')+'">← رجوع</button>':'')+'<button class="b" onclick="closeOv()">✕ إغلاق</button></div><div id="ahd"></div><p class="mut" id="acl">بجيب الأعمال...</p>');
+  openOv('<div class="ovt">'+(AFROM||OVB.length?'<button class="b" onclick="ovBack()">← رجوع</button>':'')+'<button class="b" onclick="closeOv()">✕ إغلاق</button></div><div id="ahd"></div><p class="mut" id="acl">بجيب الأعمال...</p>');
   var a=getAct(id);if(a)ACT[id]={name:a.name,img:a.img};actHead(id);
   try{
     var r=await Promise.all([tmj("person/"+id),tmj("person/"+id+"/combined_credits")]),seen={},list=[];
@@ -2589,7 +2590,7 @@ async function openActor(id,k,from){if(k)ACK=k;AFROM=from||null;
       var mv=x.media_type==="movie",it=S.items.find(function(i){return String(i.tid)===String(x.id)&&isMovie(i.cat)===mv&&(isTv(i.cat)||isMovie(i.cat))});
       list.push({x:x,mv:mv,d:x.release_date||x.first_air_date||"",t:x.title||x.name,it:it,up:(x.release_date||x.first_air_date||"")>today})});
     list.sort(function(p,q){return (q.d||"0").localeCompare(p.d||"0")});
-    ACRED={id:id,list:list};AF="all";actDraw();
+    ACRED={id:id,list:list};if(AST==null)AF="all";actDraw();if(AST!=null){var _t=AST;AST=null;setTimeout(function(){$("menu").scrollTop=_t},60)}
   }catch(e){$("acl").textContent="حصل خطأ: "+e.message}
 }
 function actFil(f){AF=f;actDraw()}
@@ -2635,7 +2636,7 @@ async function dirFill(id){
       var j=await tmj((mv?"movie/"+tid+"/credits":"tv/"+tid));
       DIRC[id]={lb:mv?"🎬 المخرج":"✍ صنّاع المسلسل",l:(mv?(j.crew||[]).filter(function(c){return c.job==="Director"}):(j.created_by||[])).slice(0,4)}}
     b=$("dirbx");if(!b)return;var d=DIRC[id];
-    b.innerHTML=d.l.length?'<span class="mut">'+d.lb+':</span> '+d.l.map(function(p){return '<button class="b" style="padding:3px 9px;font-size:13px" onclick="openActor('+p.id+',\'d\',\''+id+'\')">'+esc(p.name)+'</button>'}).join(" "):"";
+    b.innerHTML=d.l.length?'<span class="mut">'+d.lb+':</span> '+d.l.map(function(p){return '<button class="b" style="padding:3px 9px;font-size:13px" onclick="OVB.push(function(){showItem(\''+id+'\')});openActor('+p.id+',\'d\',\''+id+'\')">'+esc(p.name)+'</button>'}).join(" "):"";
   }catch(e){}
 }
 var _si=showItem;showItem=function(){var r=_si.apply(this,arguments);dirFill(arguments[0]);return r};
@@ -2689,7 +2690,7 @@ function ipDlg(h){var d=document.getElementById("pickdlg");if(!d){d=document.cre
   d.innerHTML='<div style="background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;max-width:400px;width:100%;max-height:85vh;overflow:auto">'+h+'</div>'}
 function iptvSetup(){var c=ipCfg(),f=function(id,ph,v,t){return '<input type="'+(t||"text")+'" id="'+id+'" placeholder="'+ph+'" value="'+esc(v||"")+'" style="width:100%;margin:4px 0" autocomplete="off">'};
   ipDlg('<b>إعداد IPTV</b><div class="mut" style="margin:4px 0">بيتخزن على الجهاز ده بس ومش بيتزامن.</div>'+f("ip_h","السيرفر مثلاً http://example.com:8080",c.host)+f("ip_u","اليوزر",c.user)+f("ip_p","الباسورد",c.pass,"password")+f("ip_x","رابط الوسيط Worker (اختياري)",c.proxy)
-  +'<select id="ip_pl" style="width:100%;margin:4px 0"><option value="android"'+(c.player==="android"?" selected":"")+'>أندرويد: افتح في VLC</option><option value="ios"'+(c.player==="ios"?" selected":"")+'>آيفون: افتح في VLC</option><option value="copy"'+(c.player==="copy"?" selected":"")+'>انسخ الرابط بس</option></select>'
+  +'<select id="ip_pl" style="width:100%;margin:4px 0"><option value="android"'+(c.player==="android"?" selected":"")+'>أندرويد: افتح في VLC</option><option value="ios"'+(c.player==="ios"?" selected":"")+'>آيفون: افتح في VLC</option><option value="any"'+(c.player==="any"?" selected":"")+'>أندرويد: اختار المشغل وقت التشغيل</option><option value="mx"'+(c.player==="mx"?" selected":"")+'>أندرويد: MX Player</option><option value="copy"'+(c.player==="copy"?" selected":"")+'>انسخ الرابط بس</option></select>'
   +'<div id="ipo" class="mut" style="margin:6px 0;white-space:pre-wrap"></div><div class="row"><button class="b p" onclick="ipSave()">حفظ</button><button class="b" onclick="ipTest()">اختبار الاتصال</button><button class="b" onclick="closeAdd()">إغلاق</button></div>')}
 function ipSave(q){var c={host:$("ip_h").value.trim(),user:$("ip_u").value.trim(),pass:$("ip_p").value,proxy:$("ip_x").value.trim(),player:$("ip_pl").value};localStorage.setItem("iptv_cfg",JSON.stringify(c));if(!q)$("ipo").textContent="اتحفظ.";IPC=null}
 async function ipTest(){ipSave(true);var c=ipCfg(),o=$("ipo");if(!c.host||!c.user){o.textContent="اكتب السيرفر واليوزر والباسورد.";return}
@@ -2819,6 +2820,89 @@ var _r4=render;render=function(){var r=_r4.apply(this,arguments);newsDraw();retu
 document.addEventListener("visibilitychange",function(){if(!document.hidden)newsRun()});
 if(!VIEW){goGroup("en")}
 newsDraw();setTimeout(newsRun,700);
+/* v64: رجوع بالسلايد + حفظ المكان + معاينة قبل الإضافة + شريط مدمج + أخبار أكتر + جوايز */
+var OVB=[],LY=[],IGN=0,AST=null,PK=[];
+function ovBack(){var f=OVB.pop();if(f)f();else closeOv()}
+(function(){var _c=closeOv;closeOv=function(){OVB=[];_c()};window._co0=_c})();
+function lyOpen(n){if(LY.indexOf(n)<0){LY.push(n);history.pushState({ly:n},"")}}
+function lyClose(n){var i=LY.indexOf(n);if(i>=0){LY.splice(i,1);if(history.state&&history.state.ly){IGN++;history.back()}}}
+function lyState(){var d=document.getElementById("pickdlg"),m=$("menu");
+  var st={dlg:!!(d&&d.style.display==="flex"),ov:!!(m&&m.style.display==="block"),drw:document.body.classList.contains("dro")};
+  Object.keys(st).forEach(function(k){if(st[k])lyOpen(k);else lyClose(k)})}
+new MutationObserver(lyState).observe(document.body,{attributes:true,subtree:true,childList:true,attributeFilter:["style","class"]});
+window.addEventListener("popstate",function(){
+  if(IGN>0){IGN--;return}
+  var n=LY.pop();if(!n)return;
+  if(n==="dlg")closeAdd();else if(n==="drw")drwClose();
+  else if(n==="ov"){var f=OVB.pop();if(f)f();else _co0()}
+});
+/* رجوع لنفس المكان */
+rpOpen=function(id){rpSave();OVB.push(function(){rpBack()});showItem(id);$("menu").insertAdjacentHTML("afterbegin",'<button class="b" onclick="ovBack()">← رجوع للاقتراحات</button>')};
+rpBack=function(){drawRecs();rpCards();rpRestore()};
+recOpen=function(id,host){OVB.push(function(){showItem(host)});showItem(id);$("menu").insertAdjacentHTML("afterbegin",'<button class="b" onclick="ovBack()">← رجوع للعمل</button>')};
+actTap=function(n){var o=ACRED.list[n],id=ACRED.id,k=ACK,fr=AFROM,bk=function(){openActor(id,k,fr)};
+  if(o.it){AST=$("menu").scrollTop;OVB.push(bk);showItem(o.it.id);$("menu").insertAdjacentHTML("afterbegin",'<button class="b" onclick="ovBack()">← رجوع</button>');return}
+  AST=$("menu").scrollTop;
+  peekAt(pkAdd({id:o.x.id,title:o.t,year:(o.d||"").slice(0,4),img:o.x.poster_path?"https://image.tmdb.org/t/p/w154"+o.x.poster_path:"",pub:o.x.vote_count?Math.round(o.x.vote_average*10)/10:null},catFor(o.mv),bk))};
+/* معاينة عمل مش في قايمتك */
+function pkAdd(m,cat,back){PK.push({m:m,cat:cat,back:back});return PK.length-1}
+function catFor(mv){var b=grp(S.cur)||"en";if(!S.cats.some(function(c){return c.id===b}))b="en";var c=mv?b+"_m":b;return S.cats.some(function(x){return x.id===c})?c:(mv?"en_m":"en")}
+async function peekAt(i,noPush){
+  var e=PK[i];if(!e)return;var m=e.m,cat=e.cat,mv=isMovie(cat),kind=mv?"movie":"tv",tm=isTv(cat)&&!isBook(cat);
+  if($("rpl"))rpSave();if(!noPush&&e.back)OVB.push(e.back);
+  var own=ownedOf({id:m.id,title:m.title,year:m.year},cat);
+  openOv('<div class="ovt"><button class="b" onclick="ovBack()">← رجوع</button><button class="b" onclick="closeOv()">✕</button></div><div style="display:flex;gap:12px;margin:10px 0">'+(m.img?'<img src="'+esc(m.img)+'" style="width:110px;border-radius:12px;align-self:flex-start">':'')+'<div><h2 style="margin:0 0 6px">'+esc(m.title)+'</h2><div class="mut">'+esc(m.year||"")+(m.pub!=null?' · ⭐ '+m.pub:'')+'</div><div class="mut" id="pkm" style="margin-top:4px"></div></div></div><div id="pko" style="line-height:1.8;margin:10px 0"></div><div class="row">'+(tm?'<button class="b" onclick="trlGo(\''+kind+'\','+m.id+',{title:'+JSON.stringify(m.title).replace(/"/g,"&quot;")+'})">▶ التريلر</button>':'')+(own?'<button class="b p" onclick="OVB.push(function(){peekAt('+i+',true)});showItem(\''+own.id+'\')">✓ عندك: '+esc(stName(own.status,own.cat))+' (افتحه)</button>':'<button class="b p" onclick="peekAdd('+i+')">＋ إضافة</button>')+'</div>');
+  if(!tm)return;
+  try{var d=await tmj(kind+"/"+m.id+"?language=ar");if(!d.overview){var d2=await tmj(kind+"/"+m.id+"?language=en-US");d.overview=d2.overview}
+    var meta=[(d.genres||[]).map(function(g){return g.name}).join("، "),mv?(d.runtime?d.runtime+" دقيقة":""):(d.number_of_seasons?d.number_of_seasons+" مواسم · "+(d.number_of_episodes||"?")+" حلقة":""),d.status||"",d.vote_count?d.vote_count+" تصويت":""].filter(Boolean).join(" · ");
+    if($("pkm"))$("pkm").textContent=meta;if($("pko"))$("pko").textContent=d.overview||"مفيش وصف.";
+  }catch(er){if($("pko"))$("pko").textContent=er.message}
+}
+function peekAdd(i){var e=PK[i],f=function(){peekAt(i,true)};f.keep=true;askAdd(e.m,e.cat,f)}
+/* شريط مدمج بدل صفوف الشيبس */
+function cbarDraw(){var b=$("cbar");if(!b)return;if(topView||charView||dinView||actView){b.innerHTML="";return}
+  var stn=stF==="all"?"الكل":((STAT.find(function(x){return x[0]===stF})||[0,stF])[1]);
+  b.innerHTML='<button class="cbb" onclick="cbSec()">'+esc(cats_name(S.cur))+' ▾</button><button class="cbb" onclick="cbSt()">'+esc(stn)+' ▾</button>'}
+function cbSec(){var h='<b>القسم</b>';GROUPS.forEach(function(G){if(G.id==="dn")return;h+='<div class="mut" style="margin:10px 0 4px">'+G.name+'</div><div class="row" style="flex-wrap:wrap;gap:6px">'+subsOf(G.id).map(function(s){return '<button class="b'+(s[0]===S.cur?' p':'')+'" onclick="closeAdd();goCat(\''+s[0]+'\')">'+s[1]+'</button>'}).join("")+'</div>'});ipDlg(h+'<br><button class="b" onclick="closeAdd()">إغلاق</button>')}
+function cbSt(){var h='<b>الحالة</b><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px"><button class="b'+(stF==="all"?' p':'')+'" onclick="closeAdd();stF=\'all\';render()">الكل</button>'+STAT.map(function(s){return '<button class="b'+(stF===s[0]?' p':'')+'" onclick="closeAdd();stF=\''+s[0]+'\';render()">'+esc(s[1])+'</button>'}).join("")+'</div><br><button class="b" onclick="closeAdd()">إغلاق</button>';ipDlg(h)}
+var _r5=render;render=function(){var r=_r5.apply(this,arguments);cbarDraw();return r};
+/* أخبار أكتر حسب القسم */
+async function newsAni(i){
+  var q=i.tid?'query($id:Int){Media(id:$id,type:ANIME){status nextAiringEpisode{episode airingAt}}}':'query($s:String){Media(search:$s,type:ANIME){status nextAiringEpisode{episode airingAt}}}';
+  var r=await fetch("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q,variables:i.tid?{id:Number(i.tid)}:{s:i.title}})}),j=await r.json(),m=j.data&&j.data.Media,b={id:i.id,title:i.title,g:"an"};
+  if(!m)return[];if(m.nextAiringEpisode)return[Object.assign(b,{d:new Date(m.nextAiringEpisode.airingAt*1000).toISOString().slice(0,10),txt:"الحلقة "+m.nextAiringEpisode.episode+" هتنزل"})];
+  if(m.status==="NOT_YET_RELEASED")return[Object.assign(b,{d:"",txt:"لسه مانزلش"})];return[]}
+newsRun=async function(force){
+  if(VIEW||NBUSY)return;if(!force&&Date.now()-NT<120000)return;NBUSY=true;
+  var today=new Date().toISOString().slice(0,10),out=[],fol=function(i){return i.status==="watching"||i.status==="resume"||i.status==="later"||i.wait};
+  var q=S.items.filter(function(i){return i.status!=="dropped"&&i.status!=="skip"&&!isBook(i.cat)&&grp(i.cat)!=="mh"&&((grp(i.cat)==="an"&&fol(i))||(grp(i.cat)!=="an"&&(isTv(i.cat)||isMovie(i.cat))))}).slice(0,110);
+  try{
+    for(var k=0;k<q.length;k+=6)await Promise.all(q.slice(k,k+6).map(function(i){return (grp(i.cat)==="an"?newsAni(i):newsOne(i,today).then(function(r){return r.map(function(x){x.g=grp(i.cat);return x})})).then(function(r){out=out.concat(r)},function(){})}));
+    var ps=(S.actors||[]).map(function(a){return {a:a,k:"a"}}).concat((S.dirs||[]).map(function(a){return {a:a,k:"d"}})).slice(0,30);
+    await Promise.all(ps.map(function(p){return tmj("person/"+p.a.id+"/combined_credits").then(function(r){(p.k==="d"?(r.crew||[]).filter(function(x){return x.job==="Director"}):(r.cast||[]).filter(noSelf)).forEach(function(x){var d=x.release_date||x.first_air_date||"";if(d>today&&d<"2028-12-31")out.push({pid:p.a.id,pk:p.k,title:p.a.name,txt:(p.k==="d"?"فيلم/مسلسل جديد: ":"عمل جديد: ")+(x.title||x.name),d:d,tid:x.id,mv:x.media_type==="movie",g:"en"})})}).catch(function(){})}));
+    out.sort(function(a,b){return (a.d||"9999").localeCompare(b.d||"9999")});
+    NEWS=out;NT=Date.now();localStorage.setItem("news_cache",JSON.stringify({t:NT,l:out}));
+  }catch(e){}
+  NBUSY=false;newsDraw();
+};
+newsDraw=function(){
+  var b=$("newsb");if(!b)return;var g=grp(S.cur),L=NEWS.filter(function(n){return n.pid?g==="en":n.g===g});
+  if(VIEW||topView||charView||dinView||actView||!L.length){b.innerHTML="";return}
+  var today=new Date().toISOString().slice(0,10);
+  b.innerHTML='<details class="nws"'+(NOPEN?' open':'')+' ontoggle="NOPEN=this.open"><summary>'+drwIc(IC.bell)+' الأخبار ('+L.length+')</summary>'+L.slice(0,25).map(function(n){
+    var go=n.pid?'OVB=[];openActor('+n.pid+',\''+n.pk+'\')':'showItem(\''+n.id+'\')',tr=n.pid?'trlGo(\''+(n.mv?"movie":"tv")+'\','+n.tid+',{title:'+JSON.stringify(n.txt).replace(/"/g,"&quot;")+'})':(n.g==="an"?'':'trlItem(\''+n.id+'\')');
+    return '<div class="nr"><div onclick="'+go+'" style="cursor:pointer"><b>'+esc(n.title)+'</b><div class="mut">'+esc(n.txt)+(n.d?' · <bdi>'+n.d+'</bdi> ('+nRel(n.d,today)+')':'')+'</div></div>'+(tr?'<button class="b" onclick="'+tr+'">▶ تريلر</button>':'')+'</div>'}).join("")+'</details>'};
+/* جوايز من OMDb */
+function awTag(i){return (i.aw&&/Won|Oscar|Emmy|Golden Globe|BAFTA|Palme/i.test(i.aw))?'<span class="awt">حائز على جوائز</span>':''}
+async function awOne(i){var imdb=i.info&&i.info.imdb;if(!imdb){var tid=i.tid||await resolveTid(i);if(!tid){i.aw="";return}var e=await tmj((isMovie(i.cat)?"movie/":"tv/")+tid+"/external_ids");imdb=e.imdb_id}
+  if(!imdb){i.aw="";return}var r=await fetch("https://www.omdbapi.com/?apikey="+omdbKey()+"&i="+imdb),j=await r.json();if(j.Response==="False"&&/limit/i.test(j.Error||""))throw new Error("limit");i.aw=(j.Awards&&j.Awards!=="N/A")?j.Awards:""}
+async function awRun(){if(VIEW||!omdbKey()||!tok())return;var q=S.items.filter(function(i){return i.aw===undefined&&isTv(i.cat)&&!isBook(i.cat)&&grp(i.cat)!=="an"&&grp(i.cat)!=="mh"}).slice(0,30),ch=false,stop=false;
+  for(var k=0;k<q.length&&!stop;k+=3)await Promise.all(q.slice(k,k+3).map(function(i){return awOne(i).then(function(){ch=true},function(e){if(e.message==="limit")stop=true})}));
+  if(ch){save();render()}}
+var _si5=showItem;showItem=function(){var r=_si5.apply(this,arguments);var it=S.items.find(function(x){return x.id===arguments[0]}.bind(null)),id=arguments[0];it=S.items.find(function(x){return x.id===id});var b=$("dirbx");
+  if(it&&it.aw&&b&&!$("awbx"))b.insertAdjacentHTML("beforebegin",'<div id="awbx" class="mut" style="margin:6px 0">🏆 الجوائز: '+esc(it.aw)+'</div>');return r};
+(function(){var st=document.createElement("style");st.textContent="#cbar{display:none;gap:8px;margin:10px 0}.cbb{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:12px;color:inherit;font:inherit;padding:11px 12px;text-align:right;cursor:pointer}.awt{position:absolute;left:6px;bottom:6px;background:rgba(255,201,60,.95);color:#2a2000;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px}@media(max-width:899px){#cbar{display:flex}#tabs,#subt,#sf{display:none!important}}";document.head.appendChild(st)})();
+setTimeout(awRun,5000);cbarDraw();
 </script>
 </body>
 </html>
