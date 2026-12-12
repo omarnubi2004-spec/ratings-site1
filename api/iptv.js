@@ -1,12 +1,12 @@
 // وسيط على Vercel: بيمرر طلبات player_api.php لسيرفر الـ IPTV بتاعك بس (مش الفيديو).
-// الإعداد: Vercel → Project → Settings → Environment Variables → ALLOW = cafott.com (أو host:port) ثم Redeploy.
+// الإعداد: Vercel → Project → Settings → Environment Variables → ALLOW = cafott.com (ممكن أكتر من واحد بفاصلة: cafott.com,xtvip.net) ثم Redeploy.
 module.exports = async (req, res) => {
   const u = req.query && req.query.u;
   if (!u) return res.status(400).send("missing u");
   let t;
   try { t = new URL(u); } catch (e) { return res.status(400).send("bad url"); }
-  const allow = (process.env.ALLOW || "").toLowerCase();
-  if (!allow || t.host.toLowerCase() !== allow || !t.pathname.endsWith("/player_api.php"))
+  const allow = (process.env.ALLOW || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
+  if (!allow.includes(t.host.toLowerCase()) || !t.pathname.endsWith("/player_api.php"))
     return res.status(403).send("forbidden");
   try {
     const r = await fetch(u, { headers: { "user-agent": "Mozilla/5.0" } });

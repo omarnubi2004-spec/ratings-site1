@@ -1499,7 +1499,7 @@ var BN={jp:["🎌","ياباني","مسلسلات وأفلام يابانية (�
 function subsOf(g){if(g==="bk")return [["bka","عربي"],["bke","أجنبي"]];if(g==="dn"){dnInit();return S.dn.secs.map(function(c){return ["dn:"+c.id,dnTheme(c.id).ic+" "+c.name]})}var s=[[g,g==="mh"?"منهوا":isBook(g)?"كتب":"مسلسلات"]];if(hasMovies(g))s.push([g+"_m","أفلام"]);if(g==="ar")s.push(["ar_p","مسرحيات"]);if(g==="en"){s.push(["cn","أنيميشن (مسلسلات)"]);s.push(["cn_m","أنيميشن (أفلام)"])}return s}
 function renderSide(){
   var m=dinView?"din":charView?"chars":topView?"top":"works";
-  var h='<div class="logo">'+nameHtml()+'<small>نسخة 62</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
+  var h='<div class="logo">'+nameHtml()+'<small>نسخة 63</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
   GROUPS.forEach(function(G){
     var b=BN[G.id],isD=G.id==="dn",subs=subsOf(G.id);
     var cnt=function(id){if(String(id).indexOf("dn:")===0){var sid=id.slice(3);return S.dn.sh.filter(function(x){return x.sec===sid}).length}return S.items.filter(function(i){return i.cat===id}).length};
@@ -2682,8 +2682,8 @@ var _lc=loadColl;loadColl=async function(id){await _lc(id);lkFoot(id)};
 /* v59: IPTV + ربط أسلس */
 function ipCfg(){try{return JSON.parse(localStorage.getItem("iptv_cfg")||"{}")}catch(e){return{}}}
 function ipN(t){return String(t||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"")}
-function ipUrl(c,q){var u=c.host.replace(/\/+$/,"")+"/player_api.php?username="+encodeURIComponent(c.user)+"&password="+encodeURIComponent(c.pass)+(q?"&"+q:"");return c.proxy?c.proxy.replace(/\/+$/,"")+"?u="+encodeURIComponent(u):u}
-async function ipGet(q){var r=await fetch(ipUrl(ipCfg(),q));if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+function ipUrl(c,q){var u=c.host.replace(/\/+$/,"")+"/player_api.php?username="+encodeURIComponent(c.user)+"&password="+encodeURIComponent(c.pass)+(q?"&"+q:"");var px=c.proxy;if(px&&px.charAt(0)!=="/"&&px.indexOf("http")!==0)px="/"+px;return px?px.replace(/\/+$/,"")+"?u="+encodeURIComponent(u):u}
+async function ipGet(q){var r=await fetch(ipUrl(ipCfg(),q));if(!r.ok){var t="";try{t=(await r.text()).slice(0,160)}catch(e){}throw new Error("HTTP "+r.status+(t?" — "+t:""))}return r.json()}
 function ipDlg(h){var d=document.getElementById("pickdlg");if(!d){d=document.createElement("div");d.id="pickdlg";document.body.appendChild(d)}
   d.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px";
   d.innerHTML='<div style="background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;max-width:400px;width:100%;max-height:85vh;overflow:auto">'+h+'</div>'}
