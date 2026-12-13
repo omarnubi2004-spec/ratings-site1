@@ -1500,7 +1500,7 @@ var BN={jp:["🎌","ياباني","مسلسلات وأفلام يابانية (�
 function subsOf(g){if(g==="bk")return [["bka","عربي"],["bke","أجنبي"]];if(g==="dn"){dnInit();return S.dn.secs.map(function(c){return ["dn:"+c.id,dnTheme(c.id).ic+" "+c.name]})}var s=[[g,g==="mh"?"منهوا":isBook(g)?"كتب":"مسلسلات"]];if(hasMovies(g))s.push([g+"_m","أفلام"]);if(g==="ar")s.push(["ar_p","مسرحيات"]);if(g==="en"){s.push(["cn","أنيميشن (مسلسلات)"]);s.push(["cn_m","أنيميشن (أفلام)"])}return s}
 function renderSide(){
   var m=dinView?"din":charView?"chars":topView?"top":"works";
-  var h='<div class="logo">'+nameHtml()+'<small>نسخة 65</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
+  var h='<div class="logo">'+nameHtml()+'<small>نسخة 66</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
   GROUPS.forEach(function(G){
     var b=BN[G.id],isD=G.id==="dn",subs=subsOf(G.id);
     var cnt=function(id){if(String(id).indexOf("dn:")===0){var sid=id.slice(3);return S.dn.sh.filter(function(x){return x.sec===sid}).length}return S.items.filter(function(i){return i.cat===id}).length};
@@ -2735,7 +2735,7 @@ function drwHtml(){
   DRF=[];var m=dinView?"din":charView?"chars":topView?"top":actView?"act":"works";
   var row=function(ic,t,fn,on,cnt){DRF.push(fn);return '<button class="dr'+(on?' on':'')+'" onclick="drwRun('+(DRF.length-1)+')">'+drwIc(IC[ic]||IC.grid)+'<span>'+t+'</span>'+(cnt!=null?'<small>'+cnt+'</small>':'')+'</button>'};
   var h='<div class="dh"><div class="dav" onclick="drwRun('+(DRF.push(function(){editName()})-1)+')">'+drwIc(IC.person)+'</div><div class="dnm">'+esc(S.owner||"اضغط واكتب اسمك")+'</div></div>';
-  h+=row("bell","الجديد (حلقات وأعمال جاية)",function(){checkNew()})+row("star","اقتراحات",function(){openRecsPage()})+row("chart","توب 10",function(){setMode("top")},m==="top")+row("grid","الأنواع",function(){openGenres()});
+  h+=row("bell","الجديد (حلقات وأعمال جاية)",function(){checkNew()})+row("star","اقتراحات",function(){openRecsPage()})+row("chart","توب 10",function(){setMode("top")},m==="top")+row("grid","الأنواع",function(){openGenres()})+row("ball","الكورة (مباريات وقنوات)",function(){fbOpen()});
   h+='<div class="dv"></div>'+row("heart","الكل",function(){stF="all";setMode("works")},m==="works"&&stF==="all");
   STAT.forEach(function(s){h+=row(STIC[s[0]]||"play",esc(s[1]),function(){stF=s[0];setMode("works")},m==="works"&&stF===s[0])});
   h+='<div class="dv"></div><div class="dsec">الأقسام</div>';
@@ -2903,6 +2903,38 @@ var _si5=showItem;showItem=function(){var r=_si5.apply(this,arguments);var it=S.
   if(it&&it.aw&&b&&!$("awbx"))b.insertAdjacentHTML("beforebegin",'<div id="awbx" class="mut" style="margin:6px 0">🏆 الجوائز: '+esc(it.aw)+'</div>');return r};
 (function(){var st=document.createElement("style");st.textContent="#cbar{display:none;gap:8px;margin:10px 0}.cbb{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:12px;color:inherit;font:inherit;padding:11px 12px;text-align:right;cursor:pointer}.awt{position:absolute;left:6px;bottom:6px;background:rgba(255,201,60,.95);color:#2a2000;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px}@media(max-width:899px){#cbar{display:flex}#tabs,#subt,#sf{display:none!important}}";document.head.appendChild(st)})();
 setTimeout(awRun,5000);cbarDraw();
+/* v66: الكورة + قنوات IPTV */
+IC.ball='<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4.200l3.600 2.600-1.400 4.200H9.800L8.400 8.800zM4.400 10.500l2.700-.1 1.200 3.800-2.500 2.200A8 8 0 0 1 4.400 10.500zm6 9.300l-.9-3.100h5l-.9 3.100a8 8 0 0 1-3.200 0zm7.700-3.400l-2.500-2.200 1.200-3.800 2.700.1a8 8 0 0 1-1.400 5.900z"/>';
+var FBL=[["English Premier League","الدوري الإنجليزي"],["Spanish La Liga","الدوري الإسباني"],["UEFA Champions League","دوري الأبطال"],["UEFA Europa League","الدوري الأوروبي"],["UEFA Conference League","كونفرنس ليج"],["Italian Serie A","الدوري الإيطالي"],["German Bundesliga","الدوري الألماني"],["French Ligue 1","الدوري الفرنسي"],["Saudi","الدوري السعودي"],["FA Cup","كأس إنجلترا"],["EFL Cup","كأس الرابطة"],["Copa del Rey","كأس إسبانيا"],["Supercopa","السوبر الإسباني"],["Coppa Italia","كأس إيطاليا"],["DFB","كأس ألمانيا"],["UEFA Super Cup","السوبر الأوروبي"],["Club World Cup","كأس العالم للأندية"],["King's Cup","كأس الملك"],["Kings Cup","كأس الملك"]],FBD=null,FBT="m",FBQ="";
+function fbLg(n){n=String(n||"").toLowerCase();for(var i=0;i<FBL.length;i++)if(n.indexOf(FBL[i][0].toLowerCase())>=0)return FBL[i][1];return null}
+function fbFav(){try{return JSON.parse(localStorage.getItem("fb_fav")||"[]")}catch(e){return[]}}
+function fbOpen(){openOv('<div class="ovt"><button class="b" onclick="closeOv()">✕ إغلاق</button></div><h3 style="margin:8px 0">الكورة</h3><div class="row"><button class="b p" id="fbt_m" onclick="fbTab(\'m\')">المباريات</button><button class="b" id="fbt_c" onclick="fbTab(\'c\')">القنوات (IPTV)</button></div><div id="fbc" style="margin-top:10px"></div>');fbTab(FBT)}
+function fbTab(t){FBT=t;["m","c"].forEach(function(k){var e=$("fbt_"+k);if(e)e.className="b"+(k===t?" p":"")});t==="m"?fbMatches():fbChan()}
+async function fbMatches(){
+  var c=$("fbc");c.innerHTML='<p class="mut">بجيب المباريات...</p>';
+  try{
+    if(!FBD||Date.now()-FBD.t>600000){var out=[],seen={},days=[0,1,2].map(function(n){return new Date(Date.now()+n*864e5).toISOString().slice(0,10)});
+      await Promise.all(days.map(function(d){return fetch("https://www.thesportsdb.com/api/v1/json/3/eventsday.php?s=Soccer&d="+d).then(function(r){return r.json()}).then(function(j){(j.events||[]).forEach(function(e){var lg=fbLg(e.strLeague),k=e.idEvent||(e.strHomeTeam+e.strAwayTeam+e.strTimestamp);if(lg&&!seen[k]){seen[k]=1;e.lg=lg;out.push(e)}})}).catch(function(){})}));
+      out.sort(function(a,b){return String(a.strTimestamp||a.dateEvent).localeCompare(String(b.strTimestamp||b.dateEvent))});FBD={t:Date.now(),l:out}}
+    var L=FBD.l;if(!$("fbc"))return;
+    $("fbc").innerHTML=L.length?L.map(function(e){var d=e.strTimestamp?new Date(e.strTimestamp+"Z"):null,tm=d?d.toLocaleString("ar-EG",{weekday:"short",hour:"2-digit",minute:"2-digit"}):(e.dateEvent||""),sc=(e.intHomeScore!=null&&e.intHomeScore!=="")?e.intHomeScore+" - "+e.intAwayScore:"";
+      return '<div class="res" onclick="fbTab(\'c\')"><div style="flex:1"><b>'+esc(e.strHomeTeam)+' × '+esc(e.strAwayTeam)+'</b><div class="mut">'+esc(e.lg)+' · '+esc(tm)+(sc?' · '+sc:'')+(e.strStatus&&e.strStatus!=="Not Started"?' · '+esc(e.strStatus):'')+'</div></div><span class="mut">قنوات ▸</span></div>'}).join(""):'<p class="mut">مفيش مباريات من الدوريات دي في اليومين الجايين (أو المصدر المجاني مش بيرجع حاجة دلوقتي).</p>';
+  }catch(e){if($("fbc"))$("fbc").innerHTML='<p class="mut">'+esc(e.message)+'</p>'}
+}
+async function fbChan(){
+  var c=$("fbc"),cf=ipCfg();if(!cf.host){c.innerHTML='<p class="mut">اعمل إعداد IPTV الأول.</p><button class="b p" onclick="iptvSetup()">إعداد IPTV</button>';return}
+  c.innerHTML='<input type="text" id="fbq" placeholder="دوّر على قناة (bein / ssc / sports...)" value="'+esc(FBQ)+'" oninput="FBQ=this.value;fbList()" style="width:100%" autocomplete="off"><div class="row" style="margin:8px 0;flex-wrap:wrap;gap:6px"><button class="b" onclick="FBQ=\'sport\';$(\'fbq\').value=FBQ;fbList()">رياضة</button><button class="b" onclick="FBQ=\'bein\';$(\'fbq\').value=FBQ;fbList()">beIN</button><button class="b" onclick="FBQ=\'ssc\';$(\'fbq\').value=FBQ;fbList()">SSC</button><button class="b" onclick="FBQ=\'\';$(\'fbq\').value=\'\';fbList()">المفضلة</button></div><div id="fbl"><p class="mut">بجيب القنوات...</p></div>';
+  try{IPC=IPC||{};if(!IPC.live)IPC.live=await ipGet("action=get_live_streams");if(!IPC.fmt){var j=await ipGet("");var f=(j.user_info&&j.user_info.allowed_output_formats)||[];IPC.fmt=f.indexOf("m3u8")>=0?"m3u8":"ts"}fbList()}
+  catch(e){var l=$("fbl");if(l)l.innerHTML='<p>❌ '+esc(e.message)+'</p><button class="b" onclick="iptvSetup()">الإعداد والاختبار</button>'}
+}
+function fbList(){
+  var l=$("fbl");if(!l||!IPC||!IPC.live)return;var q=ipN(FBQ),fav=fbFav(),rows;
+  if(!q)rows=IPC.live.filter(function(x){return fav.indexOf(String(x.stream_id))>=0});
+  else rows=IPC.live.filter(function(x){return ipN(x.name).indexOf(q)>=0}).slice(0,50);
+  l.innerHTML=rows.length?rows.map(function(x){var f=fav.indexOf(String(x.stream_id))>=0;return '<div class="res"><button class="b'+(f?' p':'')+'" onclick="fbStar('+x.stream_id+')">★</button><div style="flex:1" onclick="fbPlay('+x.stream_id+')"><b>'+esc(x.name)+'</b></div><button class="b p" onclick="fbPlay('+x.stream_id+')">▶</button></div>'}).join(""):'<p class="mut">'+(q?'مفيش قنوات بالاسم ده.':'مفيش قنوات مفضلة لسه. ابحث وعلّم ★ على اللي بتحبها.')+'</p>';
+}
+function fbStar(id){var f=fbFav(),k=String(id),i=f.indexOf(k);if(i>=0)f.splice(i,1);else f.push(k);localStorage.setItem("fb_fav",JSON.stringify(f));fbList()}
+function fbPlay(id){var c=ipCfg();ipOpen(c.host.replace(/\/+$/,"")+"/live/"+c.user+"/"+c.pass+"/"+id+"."+(IPC.fmt||"ts"))}
 </script>
 </body>
 </html>
