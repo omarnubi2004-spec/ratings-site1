@@ -1500,7 +1500,7 @@ var BN={jp:["🎌","ياباني","مسلسلات وأفلام يابانية (�
 function subsOf(g){if(g==="bk")return [["bka","عربي"],["bke","أجنبي"]];if(g==="dn"){dnInit();return S.dn.secs.map(function(c){return ["dn:"+c.id,dnTheme(c.id).ic+" "+c.name]})}var s=[[g,g==="mh"?"منهوا":isBook(g)?"كتب":"مسلسلات"]];if(hasMovies(g))s.push([g+"_m","أفلام"]);if(g==="ar")s.push(["ar_p","مسرحيات"]);if(g==="en"){s.push(["cn","أنيميشن (مسلسلات)"]);s.push(["cn_m","أنيميشن (أفلام)"])}return s}
 function renderSide(){
   var m=dinView?"din":charView?"chars":topView?"top":"works";
-  var h='<div class="logo">'+nameHtml()+'<small>نسخة 66</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
+  var h='<div class="logo">'+nameHtml()+'<small>نسخة 67</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
   GROUPS.forEach(function(G){
     var b=BN[G.id],isD=G.id==="dn",subs=subsOf(G.id);
     var cnt=function(id){if(String(id).indexOf("dn:")===0){var sid=id.slice(3);return S.dn.sh.filter(function(x){return x.sec===sid}).length}return S.items.filter(function(i){return i.cat===id}).length};
@@ -2894,9 +2894,9 @@ newsDraw=function(){
     return '<div class="nr"><div onclick="'+go+'" style="cursor:pointer"><b>'+esc(n.title)+'</b><div class="mut">'+esc(n.txt)+(n.d?' · <bdi>'+n.d+'</bdi> ('+nRel(n.d,today)+')':'')+'</div></div>'+(tr?'<button class="b" onclick="'+tr+'">▶ تريلر</button>':'')+'</div>'}).join("")+'</details>'};
 /* جوايز من OMDb */
 function awTag(i){return (i.aw&&/Won|Oscar|Emmy|Golden Globe|BAFTA|Palme/i.test(i.aw))?'<span class="awt">حائز على جوائز</span>':''}
-async function awOne(i){var imdb=i.info&&i.info.imdb;if(!imdb){var tid=i.tid||await resolveTid(i);if(!tid){i.aw="";return}var e=await tmj((isMovie(i.cat)?"movie/":"tv/")+tid+"/external_ids");imdb=e.imdb_id}
-  if(!imdb){i.aw="";return}var r=await fetch("https://www.omdbapi.com/?apikey="+omdbKey()+"&i="+imdb),j=await r.json();if(j.Response==="False"&&/limit/i.test(j.Error||""))throw new Error("limit");i.aw=(j.Awards&&j.Awards!=="N/A")?j.Awards:""}
-async function awRun(){if(VIEW||!omdbKey()||!tok())return;var q=S.items.filter(function(i){return i.aw===undefined&&isTv(i.cat)&&!isBook(i.cat)&&grp(i.cat)!=="an"&&grp(i.cat)!=="mh"}).slice(0,30),ch=false,stop=false;
+async function awOne(i){var imdb=i.info&&i.info.imdb;if(!imdb){var tid=i.tid||await resolveTid(i);if(!tid){i.aw="";i.isn=0;return}var e=await tmj((isMovie(i.cat)?"movie/":"tv/")+tid+"/external_ids");imdb=e.imdb_id}
+  if(!imdb){i.aw="";i.isn=0;return}var r=await fetch("https://www.omdbapi.com/?apikey="+omdbKey()+"&i="+imdb),j=await r.json();if(j.Response==="False"&&/limit/i.test(j.Error||""))throw new Error("limit");i.aw=(j.Awards&&j.Awards!=="N/A")?j.Awards:"";i.isn=parseInt(j.totalSeasons)||0}
+async function awRun(){if(VIEW||!omdbKey()||!tok())return;var q=S.items.filter(function(i){return (i.aw===undefined||(i.isn===undefined&&!isMovie(i.cat)))&&isTv(i.cat)&&!isBook(i.cat)&&grp(i.cat)!=="an"&&grp(i.cat)!=="mh"}).slice(0,30),ch=false,stop=false;
   for(var k=0;k<q.length&&!stop;k+=3)await Promise.all(q.slice(k,k+3).map(function(i){return awOne(i).then(function(){ch=true},function(e){if(e.message==="limit")stop=true})}));
   if(ch){save();render()}}
 var _si5=showItem;showItem=function(){var r=_si5.apply(this,arguments);var it=S.items.find(function(x){return x.id===arguments[0]}.bind(null)),id=arguments[0];it=S.items.find(function(x){return x.id===id});var b=$("dirbx");
@@ -2935,6 +2935,78 @@ function fbList(){
 }
 function fbStar(id){var f=fbFav(),k=String(id),i=f.indexOf(k);if(i>=0)f.splice(i,1);else f.push(k);localStorage.setItem("fb_fav",JSON.stringify(f));fbList()}
 function fbPlay(id){var c=ipCfg();ipOpen(c.host.replace(/\/+$/,"")+"/live/"+c.user+"/"+c.pass+"/"+id+"."+(IPC.fmt||"ts"))}
+/* v67: صفحة عمل مبسطة + بحث وقوايم + عوالم + حفظ الحالة */
+IC.search='<path d="M10 2a8 8 0 1 0 4.900 14.300l5 5 1.400-1.400-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/>';
+var LP={t:"",f:null,q:""},RK="";
+function watchedFn(i){return i.status==="done"&&!isBook(i.cat)&&grp(i.cat)!=="mh"&&grp(i.cat)!=="dn"}
+function lpOpen(title,f,keep){LP.t=title;LP.f=f;if(!keep)LP.q="";
+  openOv('<div class="ovt"><button class="b" onclick="closeOv()">✕ إغلاق</button></div><h3 style="margin:8px 0">'+esc(title)+' <span class="mut" id="lpn"></span></h3><input type="text" id="lpq" placeholder="ابحث بالاسم..." value="'+esc(LP.q)+'" oninput="LP.q=this.value;lpDraw()" style="width:100%" autocomplete="off"><div id="lpl" style="margin-top:8px"></div>');lpDraw()}
+function lpDraw(){var q=ipN(LP.q),L=S.items.filter(LP.f).filter(function(i){return !q||(ipN(i.title)+ipN(i.orig)).indexOf(q)>=0}).sort(function(a,b){return (b.ov!=null?b.ov:-1)-(a.ov!=null?a.ov:-1)});
+  if($("lpn"))$("lpn").textContent="("+L.length+")";
+  if($("lpl"))$("lpl").innerHTML=L.slice(0,150).map(function(i){return '<div class="res" onclick="lpTap(\''+i.id+'\')">'+(i.img?'<img src="'+esc(i.img)+'">':'<div class="ph"></div>')+'<div style="flex:1"><b>'+esc(i.title)+'</b><div class="mut">'+esc(cats_name(i.cat))+(i.year?' · '+esc(i.year):'')+' · '+esc(stName(i.status,i.cat))+'</div></div>'+(i.ov!=null?badge(i.ov):'')+'</div>'}).join("")||'<p class="mut">مفيش نتايج.</p>'}
+function lpTap(id){var y=$("menu").scrollTop,t=LP.t,f=LP.f;OVB.push(function(){lpOpen(t,f,true);setTimeout(function(){$("menu").scrollTop=y},60)});showItem(id);$("menu").insertAdjacentHTML("afterbegin",'<button class="b" onclick="ovBack()">← رجوع</button>')}
+/* عوالم */
+function unList(){var m={};S.items.forEach(function(i){if(i.univ)(m[i.univ]=m[i.univ]||[]).push(i)});return m}
+function unOpen(){var m=unList(),ks=Object.keys(m).sort();
+  openOv('<div class="ovt"><button class="b" onclick="closeOv()">✕ إغلاق</button></div><h3>العوالم</h3>'+(ks.length?ks.map(function(k,n){var r=m[k].filter(function(i){return i.ov!=null}),a=r.length?(r.reduce(function(s,i){return s+i.ov},0)/r.length).toFixed(1):"—";return '<div class="res" onclick="unView('+n+')"><div style="flex:1"><b>'+esc(k)+'</b><div class="mut">'+m[k].length+' عمل · متوسط تقييمك '+a+'</div></div></div>'}).join(""):'<p class="mut">لسه مفيش عوالم. افتح أي عمل واختار عالمه (Marvel وDC بيتحددوا لوحدهم).</p>'));window.UNK=ks}
+function unView(n){var k=UNK[n];OVB.push(unOpen);lpOpen("عالم "+k,function(i){return i.univ===k})}
+function unPick(id){var ks=Object.keys(unList()).sort();window.UNP=ks;
+  ipDlg('<b>عالم العمل</b><div class="row" style="flex-wrap:wrap;gap:6px;margin:8px 0">'+ks.map(function(k,n){return '<button class="b" onclick="unSet(\''+id+'\',UNP['+n+'])">'+esc(k)+'</button>'}).join("")+'</div><input type="text" id="unn" placeholder="عالم جديد (مثلاً Marvel)" style="width:100%;margin:6px 0"><div class="row"><button class="b p" onclick="unSet(\''+id+'\',$(\'unn\').value.trim())">حفظ</button><button class="b" onclick="unSet(\''+id+'\',\'\')">إزالة</button><button class="b" onclick="closeAdd()">إلغاء</button></div>')}
+function unSet(id,v){var i=S.items.find(function(x){return x.id===id});if(!i)return;i.univ=v;i.u=Date.now();save();closeAdd();render();showItem(id)}
+async function unRun(){if(VIEW||!tok())return;var q=S.items.filter(function(i){return i.univ===undefined&&i.tid&&isTv(i.cat)&&!isBook(i.cat)&&(grp(i.cat)==="en")}).slice(0,30),ch=false;
+  for(var k=0;k<q.length;k+=3)await Promise.all(q.slice(k,k+3).map(function(i){return tmj((isMovie(i.cat)?"movie/":"tv/")+i.tid).then(function(d){var n=(d.production_companies||[]).map(function(c){return c.name}).join("|");i.univ=/Marvel/i.test(n)?"Marvel":/\bDC\b|DC Entertainment|DC Films|DC Studios|DC Comics/i.test(n)?"DC":/Lucasfilm/i.test(n)?"Star Wars":"";ch=true}).catch(function(){})}));
+  if(ch)save()}
+/* صفحة العمل: ترتيب + طي */
+function quickHtml(i){var st='<select onchange="qaSt(\''+i.id+'\',this.value)" style="flex:1;min-width:130px">'+STAT.map(function(s){return '<option value="'+s[0]+'"'+(i.status===s[0]?' selected':'')+'>'+esc(s[1])+'</option>'}).join("")+'</select>';
+  var lk=function(v,t,on){return '<button class="b'+(on?' p':'')+'" onclick="qaLike(\''+i.id+'\','+JSON.stringify(v)+')">'+t+'</button>'};
+  return '<div style="display:flex;gap:6px;width:100%;flex-wrap:wrap;align-items:center">'+st+lk(false,'✕',i.like===false)+lk("ok",'👍',i.like==="ok")+lk(true,'♥',i.like===true)+'</div>'}
+function qaSt(id,v){var i=S.items.find(function(x){return x.id===id});if(!i)return;i.status=v;i.u=Date.now();save();render();showItem(id)}
+function qaLike(id,v){var i=S.items.find(function(x){return x.id===id});if(!i)return;i.like=(i.like===v?null:v);i.u=Date.now();save();render();showItem(id)}
+function itemLayout(id){
+  var m=$("menu"),i=S.items.find(function(x){return x.id===id}),hero=m&&m.querySelector(".hero");if(!i||!hero||m.querySelector("#qa"))return;
+  var qa=document.createElement("div");qa.id="qa";
+  Array.from(m.children).forEach(function(k){if(k.tagName==="BUTTON"&&/playItem|ipPlay|trlItem/.test(k.getAttribute("onclick")||""))qa.appendChild(k)});
+  if(!VIEW){qa.insertAdjacentHTML("beforeend",quickHtml(i));qa.insertAdjacentHTML("beforeend",'<button class="b" onclick="unPick(\''+id+'\')">🌍 '+(i.univ?'عالم: '+esc(i.univ):'＋ عالم')+'</button>')}
+  if(i.isn&&Array.isArray(i.seasons)&&i.isn>i.seasons.length)qa.insertAdjacentHTML("beforeend",'<div class="mut" style="width:100%">⚠ IMDb: '+i.isn+' مواسم، والمسجل عندك '+i.seasons.length+' (TMDB ممكن يكون ناقص)</div>');
+  hero.after(qa);var db=$("dirbx");if(db)qa.after(db);var ab=$("awbx");if(ab)qa.after(ab);
+  Array.from(m.children).forEach(function(k){
+    var mk=function(sm){var d=document.createElement("details");d.className="card sec";var s=document.createElement("summary");s.innerHTML=sm;d.appendChild(s);return d};
+    if(k.tagName==="DIV"&&k.classList.contains("card")){var t=k.firstElementChild;if(!t)return;var d=mk(t.innerHTML||t.textContent);if(k.id)d.id=k.id;t.remove();while(k.firstChild)d.appendChild(k.firstChild);k.replaceWith(d)}
+    else if(k.tagName==="H3"){var d2=mk(k.innerHTML),n=k.nextElementSibling;while(n&&!(n.tagName==="H3"||n.classList.contains("card")||n.classList.contains("row")||n.id==="qa")){var nx=n.nextElementSibling;d2.appendChild(n);n=nx}k.replaceWith(d2)}
+    else if(k.tagName==="DIV"&&k.classList.contains("mut")&&/نقل العمل/.test(k.textContent)){var d3=mk("نقل لقسم تاني");d3.appendChild(document.createElement("div")).appendChild(k.cloneNode(true));k.replaceWith(d3)}
+  });
+}
+var _si6=showItem;showItem=function(){var r=_si6.apply(this,arguments);itemLayout(arguments[0]);return r};
+/* قايمة جانبية بترتيب جديد */
+drwHtml=function(){
+  DRF=[];var m=dinView?"din":charView?"chars":topView?"top":actView?"act":"works";
+  var row=function(ic,t,fn,on,cnt){DRF.push(fn);return '<button class="dr'+(on?' on':'')+'" onclick="drwRun('+(DRF.length-1)+')">'+drwIc(IC[ic]||IC.grid)+'<span>'+t+'</span>'+(cnt!=null?'<small>'+cnt+'</small>':'')+'</button>'};
+  var wn=S.items.filter(watchedFn).length;
+  var h='<div class="dh"><div class="dav" onclick="drwRun('+(DRF.push(function(){editName()})-1)+')">'+drwIc(IC.person)+'</div><div class="dnm">'+esc(S.owner||"اضغط واكتب اسمك")+'</div></div>';
+  h+=row("bell","الجديد",function(){checkNew()})+row("search","بحث في قايمتي",function(){lpOpen("بحث في قايمتي",function(){return true})})+row("play","كل اللي اتفرجت عليه",function(){lpOpen("كل اللي اتفرجت عليه",watchedFn)},false,wn)+row("star","اقتراحات",function(){openRecsPage()})+row("chart","توب 10",function(){setMode("top")},m==="top")+row("grid","الأنواع",function(){openGenres()})+row("star","العوالم (Marvel، DC...)",function(){unOpen()})+row("ball","الكورة",function(){fbOpen()});
+  h+='<div class="dv"></div><div class="dsec">الأقسام</div>';
+  GROUPS.forEach(function(G){var b=BN[G.id],isD=G.id==="dn",subs=subsOf(G.id);
+    var cnt=function(id){if(String(id).indexOf("dn:")===0){var sid=id.slice(3);return S.dn.sh.filter(function(x){return x.sec===sid}).length}return S.items.filter(function(i){return i.cat===id}).length};
+    var open=subs.some(function(s){var id=isD?s[0].slice(3):s[0];return isD?(m==="din"&&DSEC===id):(m==="works"&&S.cur===id)});
+    h+='<details class="dg"'+(open?' open':'')+'><summary>'+drwIc(IC.film)+'<span>'+b[0]+' '+G.name+'</span><small>'+subs.reduce(function(a,s){return a+cnt(s[0])},0)+'</small></summary>';
+    subs.forEach(function(s){var id=isD?s[0].slice(3):s[0],on=isD?(m==="din"&&DSEC===id):(m==="works"&&S.cur===id);DRF.push(function(){(isD?dnSet:goCat)(id)});h+='<button class="dr sub'+(on?' on':'')+'" onclick="drwRun('+(DRF.length-1)+')"><span>'+s[1]+'</span><small>'+cnt(s[0])+'</small></button>'});
+    h+='</details>'});
+  h+='<div class="dv"></div><div class="dsec">فلتر الحالة</div>'+row("heart","الكل",function(){stF="all";setMode("works")},m==="works"&&stF==="all");
+  STAT.forEach(function(s){h+=row(STIC[s[0]]||"play",esc(s[1]),function(){stF=s[0];setMode("works")},m==="works"&&stF===s[0])});
+  h+='<div class="dv"></div>'+row("person","الشخصيات",function(){setMode("chars")},m==="chars")+row("person","الممثلين",function(){ACK="a";setMode("act")},m==="act"&&ACK==="a")+row("film","المخرجين",function(){ACK="d";setMode("act")},m==="act"&&ACK==="d");
+  h+='<div class="dv"></div>'+row("gear","الإعدادات",function(){openMenu()});return h};
+cbarDraw=function(){var b=$("cbar");if(!b)return;if(topView||charView||dinView||actView){b.innerHTML="";return}
+  var stn=stF==="all"?"الكل":((STAT.find(function(x){return x[0]===stF})||[0,stF])[1]);
+  b.innerHTML='<button class="cbb" onclick="cbSec()">'+esc(cats_name(S.cur))+' ▾</button><button class="cbb" onclick="cbSt()">'+esc(stn)+' ▾</button><button class="cbb" style="flex:0 0 48px;display:flex;justify-content:center" onclick="lpOpen(\'بحث في قايمتي\',function(){return true})">'+drwIc(IC.search)+'</button>'};
+/* حفظ الحالة */
+function uiSave(){try{localStorage.setItem("ui_state",JSON.stringify({t:Date.now(),cur:S.cur,stF:stF,m:topView?"top":charView?"chars":actView?"act":"works",ack:ACK,y:window.scrollY}))}catch(e){}}
+document.addEventListener("visibilitychange",function(){if(document.hidden)uiSave()});window.addEventListener("pagehide",uiSave);
+var _r7=render;render=function(){var y=window.scrollY,k=S.cur+"|"+stF+"|"+(topView||charView||dinView||actView),same=k===RK;RK=k;var r=_r7.apply(this,arguments);if(same&&y>0)window.scrollTo(0,y);return r};
+(function(){try{var u=JSON.parse(localStorage.getItem("ui_state")||"null");
+  if(u&&!VIEW&&Date.now()-u.t<1800000){stF=u.stF||"all";ACK=u.ack||"a";if(u.cur)goCat(u.cur);if(u.m!=="works")setMode(u.m);else render();setTimeout(function(){window.scrollTo(0,u.y||0)},200)}}catch(e){}})();
+new MutationObserver(function(){var d=document.getElementById("pickdlg"),m=$("menu");document.body.classList.toggle("ovo",!!((m&&m.style.display==="block")||(d&&d.style.display==="flex")))}).observe(document.body,{attributes:true,subtree:true,attributeFilter:["style"]});
+(function(){var st=document.createElement("style");st.textContent="details.sec{padding:0!important}details.sec>summary{cursor:pointer;list-style:none;padding:13px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}details.sec>summary::-webkit-details-marker{display:none}details.sec>summary:after{content:'▾';opacity:.6}details.sec[open]>summary:after{content:'▴'}details.sec>*:not(summary){margin:0 14px 12px}#qa{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#qa select{background:var(--card);color:inherit;border:1px solid var(--bd);border-radius:10px;padding:9px;font:inherit}.hbg{left:auto!important;right:10px!important}body.ovo .hbg{display:none}@media(max-width:899px){#hdr{padding-right:56px}}";document.head.appendChild(st)})();
+setTimeout(unRun,6000);
 </script>
 </body>
 </html>
