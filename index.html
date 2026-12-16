@@ -1500,7 +1500,7 @@ var BN={jp:["🎌","ياباني","مسلسلات وأفلام يابانية (�
 function subsOf(g){if(g==="bk")return [["bka","عربي"],["bke","أجنبي"]];if(g==="dn"){dnInit();return S.dn.secs.map(function(c){return ["dn:"+c.id,dnTheme(c.id).ic+" "+c.name]})}var s=[[g,g==="mh"?"منهوا":isBook(g)?"كتب":"مسلسلات"]];if(hasMovies(g))s.push([g+"_m","أفلام"]);if(g==="ar")s.push(["ar_p","مسرحيات"]);if(g==="en"){s.push(["cn","أنيميشن (مسلسلات)"]);s.push(["cn_m","أنيميشن (أفلام)"])}return s}
 function renderSide(){
   var m=dinView?"din":charView?"chars":topView?"top":"works";
-  var h='<div class="logo">'+nameHtml()+'<small>نسخة 68</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
+  var h='<div class="logo">'+nameHtml()+'<small>نسخة 69</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
   GROUPS.forEach(function(G){
     var b=BN[G.id],isD=G.id==="dn",subs=subsOf(G.id);
     var cnt=function(id){if(String(id).indexOf("dn:")===0){var sid=id.slice(3);return S.dn.sh.filter(function(x){return x.sec===sid}).length}return S.items.filter(function(i){return i.cat===id}).length};
@@ -3064,6 +3064,17 @@ function soonTap(n){var r=SOON.l[n];if(!r)return;peekAt(pkAdd({id:r.tid,title:r.
     var r=$("pkr");if(r)r.innerHTML=h;var c=$("pkc");if(c)c.textContent=cs?"الأبطال: "+cs:""}catch(er){}}})();
 (function(){var st=document.createElement("style");st.textContent="";document.head.appendChild(st)})();
 setTimeout(soonRun,2500);
+/* v69: حفظ مكان الشرايط الأفقية */
+function isStrip(el){return el.scrollWidth>el.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(el).overflowX)}
+function stripKey(el,m){var d=el.closest("details.sec"),k=d?d.firstElementChild.textContent.trim():"",pool=Array.from((d||m).querySelectorAll("*")).filter(isStrip);return k+"#"+pool.indexOf(el)}
+itemSnap=function(){var m=$("menu");if(ITCUR&&m&&m.style.display==="block"&&m.querySelector("#qa")){var xs={};Array.from(m.querySelectorAll("details.sec[open] *")).filter(isStrip).forEach(function(el){if(el.scrollLeft)xs[stripKey(el,m)]=el.scrollLeft});
+  ITS[ITCUR]={y:m.scrollTop,xs:xs,open:Array.from(m.querySelectorAll("details.sec[open]")).map(function(d){return d.firstElementChild.textContent.trim()})}}};
+itemRestore=function(s){var m=$("menu"),tk=RTOK=Date.now(),p=Object.assign({},s.xs||{});
+  Array.from(m.querySelectorAll("details.sec")).forEach(function(d){if(s.open.indexOf(d.firstElementChild.textContent.trim())>=0)d.open=true});
+  var tryX=function(){if(RTOK!==tk)return;Array.from(m.querySelectorAll("details.sec[open] *")).filter(isStrip).forEach(function(el){var k=stripKey(el,m);if(k in p){el.scrollLeft=p[k];if(Math.abs(el.scrollLeft-p[k])<3)delete p[k]}})};
+  var apply=function(){if(RTOK===tk){m.scrollTop=s.y;tryX()}};
+  [0,120,400,900].forEach(function(ms){setTimeout(apply,ms)});
+  var ob=new MutationObserver(function(){if(RTOK!==tk||!Object.keys(p).length){ob.disconnect();return}tryX()});ob.observe(m,{childList:true,subtree:true});setTimeout(function(){ob.disconnect()},8000)};
 </script>
 </body>
 </html>
