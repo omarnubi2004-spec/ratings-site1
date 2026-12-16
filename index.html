@@ -1500,7 +1500,7 @@ var BN={jp:["🎌","ياباني","مسلسلات وأفلام يابانية (�
 function subsOf(g){if(g==="bk")return [["bka","عربي"],["bke","أجنبي"]];if(g==="dn"){dnInit();return S.dn.secs.map(function(c){return ["dn:"+c.id,dnTheme(c.id).ic+" "+c.name]})}var s=[[g,g==="mh"?"منهوا":isBook(g)?"كتب":"مسلسلات"]];if(hasMovies(g))s.push([g+"_m","أفلام"]);if(g==="ar")s.push(["ar_p","مسرحيات"]);if(g==="en"){s.push(["cn","أنيميشن (مسلسلات)"]);s.push(["cn_m","أنيميشن (أفلام)"])}return s}
 function renderSide(){
   var m=dinView?"din":charView?"chars":topView?"top":"works";
-  var h='<div class="logo">'+nameHtml()+'<small>نسخة 69</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
+  var h='<div class="logo">'+nameHtml()+'<small>نسخة 70</small></div><button class="b p editonly" onclick="openForm()">＋ تقييم جديد</button><button class="si" onclick="ACK=\'a\';setMode(\'act\')">🎭 الممثلين</button><button class="si" onclick="ACK=\'d\';setMode(\'act\')">🎬 المخرجين</button><div class="sh">الأقسام</div>';
   GROUPS.forEach(function(G){
     var b=BN[G.id],isD=G.id==="dn",subs=subsOf(G.id);
     var cnt=function(id){if(String(id).indexOf("dn:")===0){var sid=id.slice(3);return S.dn.sh.filter(function(x){return x.sec===sid}).length}return S.items.filter(function(i){return i.cat===id}).length};
@@ -3075,6 +3075,74 @@ itemRestore=function(s){var m=$("menu"),tk=RTOK=Date.now(),p=Object.assign({},s.
   var apply=function(){if(RTOK===tk){m.scrollTop=s.y;tryX()}};
   [0,120,400,900].forEach(function(ms){setTimeout(apply,ms)});
   var ob=new MutationObserver(function(){if(RTOK!==tk||!Object.keys(p).length){ob.disconnect();return}tryX()});ob.observe(m,{childList:true,subtree:true});setTimeout(function(){ob.disconnect()},8000)};
+/* v70: الأنمي: حلقات + فيلر + أفلام وخاصة */
+var AN=null;
+function wsUnpack(s){var o={};String(s||"").split(",").forEach(function(p){if(!p)return;var a=p.split("-"),x=+a[0],y=a[1]?+a[1]:x;for(var k=x;k<=y;k++)o[k]=1});return o}
+function wsPack(o){var a=Object.keys(o).map(Number).sort(function(x,y){return x-y}),r=[],i=0;while(i<a.length){var j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;r.push(a[i]===a[j]?a[i]:a[i]+"-"+a[j]);i=j+1}return r.join(",")}
+async function anSeasons(it){
+  var ss=(it.seasons||[]).filter(function(x){return x.mal}).map(function(x,k){return {n:x.n||k+1,mal:x.mal,name:x.name||("الموسم "+(x.n||k+1))}});if(ss.length)return ss;
+  var mal=it.mal;if(!mal){var tid=await resolveTid(it);if(!tid)throw new Error("معرفتش ألاقي العمل");
+    var r=await fetchT("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:'query($id:Int){Media(id:$id){idMal}}',variables:{id:tid}})},9000),j=await r.json();
+    mal=j&&j.data&&j.data.Media&&j.data.Media.idMal;if(!mal)throw new Error("العمل ده مالوش صفحة على MyAnimeList");it.mal=mal;save()}
+  return [{n:1,mal:mal,name:"الحلقات"}]}
+async function anEps(mal){
+  var key="ae_"+mal,c=null;try{c=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}
+  if(c&&Date.now()-c.t<6*3600000)return c.e;
+  var out=[],p=1,more=true;
+  while(more&&p<=60){var r=await fetchT("https://api.jikan.moe/v4/anime/"+mal+"/episodes?page="+p,null,12000);
+    if(r.status===429){await new Promise(function(z){setTimeout(z,1500)});continue}
+    if(!r.ok)throw new Error("MyAnimeList "+r.status);var j=await r.json();
+    (j.data||[]).forEach(function(e){out.push([e.mal_id,e.title||"",e.filler?1:e.recap?2:0,(e.aired||"").slice(0,10)])});
+    more=!!(j.pagination&&j.pagination.has_next_page);p++;if($("anl")&&!AN.eps.length)$("anl").innerHTML='<p class="mut" style="padding:12px">بجيب الحلقات... '+out.length+'</p>';
+    if(more)await new Promise(function(z){setTimeout(z,450)})}
+  try{localStorage.setItem(key,JSON.stringify({t:Date.now(),e:out}))}catch(e){}return out}
+async function anOpen(id){
+  var it=S.items.find(function(x){return x.id===id});if(!it)return;AN={it:it,ss:null,si:0,eps:[],flt:"all",q:"",tab:"e"};
+  openOv('<div class="ovt"><button class="b" onclick="ovBack()">← رجوع</button><button class="b" onclick="closeOv()">✕</button></div><h3 style="margin:6px 0">'+esc(it.title)+'</h3><div class="row"><button class="b p" id="ant_e" onclick="anTab(\'e\')">الحلقات</button><button class="b" id="ant_m" onclick="anTab(\'m\')">الأفلام والخاصة</button></div><div id="anb" style="margin-top:8px"><p class="mut">بجهّز...</p></div>');
+  try{AN.ss=await anSeasons(it);anSeason(0)}catch(e){if($("anb"))$("anb").innerHTML='<p class="mut">'+esc(e.message)+'</p>'}}
+async function anSeason(k){
+  AN.si=k;AN.eps=[];var s=AN.ss[k],hide=localStorage.getItem("an_hide")==="1";
+  $("anb").innerHTML=(AN.ss.length>1?'<div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:6px">'+AN.ss.map(function(x,i){return '<button class="b'+(i===k?' p':'')+'" onclick="anSeason('+i+')">'+esc(x.name)+'</button>'}).join("")+'</div>':'')
+   +'<div class="mut" id="anp"></div><input type="text" id="anq" placeholder="ابحث برقم الحلقة أو اسمها" oninput="AN.q=this.value;anDraw()" style="width:100%;margin:6px 0" autocomplete="off" value="'+esc(AN.q)+'">'
+   +'<div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:6px"><button class="b'+(AN.flt==="all"?' p':'')+'" id="anf_all" onclick="anF(\'all\')">الكل</button><button class="b'+(AN.flt==="un"?' p':'')+'" id="anf_un" onclick="anF(\'un\')">ما اتشافش</button><button class="b'+(AN.flt==="fil"?' p':'')+'" id="anf_fil" onclick="anF(\'fil\')">فيلر بس</button><button class="b'+(hide?' p':'')+'" id="anh" onclick="anHide()">'+(hide?'الفيلر مخفي':'إخفاء الفيلر')+'</button></div>'
+   +'<div id="anl" style="height:342px;overflow-y:auto;border:1px solid var(--bd);border-radius:12px"><p class="mut" style="padding:12px">بجيب الحلقات...</p></div><div class="row" style="margin-top:8px"><button class="b" onclick="anAll(true)">علّم الكل</button><button class="b" onclick="anAll(false)">امسح العلامات</button></div>';
+  try{AN.eps=await anEps(s.mal)}catch(e){if($("anl"))$("anl").innerHTML='<p class="mut" style="padding:12px">'+esc(e.message)+'</p>';return}
+  anDraw(true)}
+function anDraw(first){
+  var s=AN.ss[AN.si];if(!s||!$("anl"))return;var w=wsUnpack((AN.it.wa||{})[s.n]),hide=localStorage.getItem("an_hide")==="1",q=AN.q.trim().toLowerCase();
+  var L=AN.eps.filter(function(e){if(hide&&e[2]===1)return false;if(AN.flt==="un"&&w[e[0]])return false;if(AN.flt==="fil"&&e[2]!==1)return false;if(q&&!(String(e[0])===q||e[1].toLowerCase().indexOf(q)>=0))return false;return true});
+  var tot=AN.eps.length,seen=AN.eps.filter(function(e){return w[e[0]]}).length,fl=AN.eps.filter(function(e){return e[2]===1}).length;
+  $("anp").textContent=tot?"شفت "+seen+" من "+tot+" ("+Math.round(seen/tot*100)+"%) · فيلر: "+fl:"MyAnimeList مفيهوش قايمة حلقات للجزء ده.";
+  $("anl").innerHTML=L.map(function(e){var b=e[2]===1?' <span style="background:#c2410c;color:#fff;border-radius:6px;padding:0 6px;font-size:11px">فيلر</span>':e[2]===2?' <span style="background:#6d28d9;color:#fff;border-radius:6px;padding:0 6px;font-size:11px">ريكاب</span>':'';
+    return '<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--bd);height:57px;box-sizing:border-box"><button class="b'+(w[e[0]]?' p':'')+'" style="min-width:40px" onclick="anTog('+e[0]+')">✓</button><div style="flex:1;min-width:0"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>'+e[0]+'</b> · '+esc(e[1]||"—")+'</div><div class="mut" style="font-size:12px">'+esc(e[3]||"")+b+'</div></div><button class="b" onclick="anUp('+e[0]+')" title="اتفرجت لحد هنا">⇥</button></div>'}).join("")||'<p class="mut" style="padding:12px">مفيش حلقات بالشكل ده.</p>';
+  if(first){var i=L.findIndex(function(e){return !w[e[0]]});$("anl").scrollTop=Math.max(0,(i<0?0:i)*57-57)}}
+function anSave(w){var s=AN.ss[AN.si];AN.it.wa=AN.it.wa||{};AN.it.wa[s.n]=wsPack(w);AN.it.u=Date.now();save();var y=$("anl").scrollTop;anDraw();$("anl").scrollTop=y}
+function anTog(n){var w=wsUnpack((AN.it.wa||{})[AN.ss[AN.si].n]);if(w[n])delete w[n];else w[n]=1;anSave(w)}
+function anUp(n){var w=wsUnpack((AN.it.wa||{})[AN.ss[AN.si].n]);AN.eps.forEach(function(e){if(e[0]<=n)w[e[0]]=1});anSave(w)}
+function anAll(v){var w={};if(v)AN.eps.forEach(function(e){w[e[0]]=1});anSave(w)}
+function anF(f){AN.flt=f;["all","un","fil"].forEach(function(k){$("anf_"+k).className="b"+(k===f?" p":"")});anDraw(true)}
+function anHide(){var h=localStorage.getItem("an_hide")==="1";localStorage.setItem("an_hide",h?"0":"1");$("anh").className="b"+(!h?" p":"");$("anh").textContent=!h?"الفيلر مخفي":"إخفاء الفيلر";anDraw(true)}
+var ANREL={SIDE_STORY:"قصة جانبية",SUMMARY:"ملخص",SEQUEL:"تكملة",PREQUEL:"قبله",ALTERNATIVE:"بديل",SPIN_OFF:"سبين أوف",OTHER:"تاني",PARENT:"الأصل",CHARACTER:"شخصيات",COMPILATION:"تجميع",CONTAINS:"فيه",ADAPTATION:"اقتباس",SOURCE:"المصدر"};
+async function anExtras(it,ss){
+  var key="ax_"+it.id,c=null;try{c=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}if(c&&Date.now()-c.t<14*864e5)return c.l;
+  var seen={},out=[];
+  for(var k=0;k<ss.length&&k<8;k++){
+    var r=await fetchT("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:'query($m:Int){Media(idMal:$m,type:ANIME){relations{edges{relationType node{id type format title{romaji english} startDate{year}}}}}}',variables:{m:ss[k].mal}})},9000);
+    if(r.ok){var j=await r.json(),ed=((((j.data||{}).Media||{}).relations||{}).edges)||[];
+      ed.forEach(function(e){var n=e.node;if(!n||n.type!=="ANIME"||["MOVIE","OVA","SPECIAL"].indexOf(n.format)<0||seen[n.id])return;seen[n.id]=1;out.push({id:n.id,f:n.format,y:n.startDate&&n.startDate.year,t:n.title.english||n.title.romaji,rel:e.relationType,after:ss[k].name})})}
+    await new Promise(function(z){setTimeout(z,400)})}
+  out.sort(function(a,b){return (a.y||0)-(b.y||0)});try{localStorage.setItem(key,JSON.stringify({t:Date.now(),l:out}))}catch(e){}return out}
+async function anTab(t){
+  AN.tab=t;["e","m"].forEach(function(k){var e=$("ant_"+k);if(e)e.className="b"+(k===t?" p":"")});if(t==="e"){anSeason(AN.si||0);return}
+  $("anb").innerHTML='<p class="mut">بجيب الأفلام والحلقات الخاصة...</p>';
+  try{if(!AN.ss)AN.ss=await anSeasons(AN.it);var L=await anExtras(AN.it,AN.ss),m=AN.it.anm||{};window.ANX=L;
+    $("anb").innerHTML='<div class="mut" style="margin-bottom:8px">اكتب في الملاحظة متى تتفرج على كل واحد (مثلاً: بعد الحلقة 220). مفيش مصدر بيانات بيحدد ده لوحده.</div>'+(L.map(function(x,i){var d=m[x.id]||{};return '<div class="card" style="margin:6px 0"><div style="display:flex;gap:8px;align-items:center"><button class="b'+(d.w?' p':'')+'" onclick="anMw('+i+')">✓</button><div style="flex:1"><b>'+esc(x.t)+'</b><div class="mut">'+x.f+(x.y?' · '+x.y:'')+' · '+(ANREL[x.rel]||x.rel)+' · '+esc(x.after)+'</div></div></div><input type="text" placeholder="ملاحظة: يتفرج بعد..." value="'+esc(d.n||"")+'" onchange="anMn('+i+',this.value)" style="width:100%;margin-top:6px"></div>'}).join("")||'<p class="mut">مفيش أفلام أو حلقات خاصة مسجلة لده على AniList.</p>')}
+  catch(e){$("anb").innerHTML='<p class="mut">'+esc(e.message)+'</p>'}}
+function anMv(i,f){var x=window.ANX[i],it=AN.it;it.anm=it.anm||{};var d=it.anm[x.id]=it.anm[x.id]||{};f(d);it.u=Date.now();save()}
+function anMw(i){anMv(i,function(d){d.w=d.w?0:1});anTab("m")}
+function anMn(i,v){anMv(i,function(d){d.n=v})}
+(function(){var o=showItem;showItem=function(id){var r=o.apply(this,arguments);var it=S.items.find(function(x){return x.id===id}),qa=$("qa");
+  if(it&&qa&&!VIEW&&grp(it.cat)==="an"&&!isMovie(it.cat)&&!qa.querySelector("#anbtn"))qa.insertAdjacentHTML("afterbegin",'<button class="b p" id="anbtn" onclick="OVB.push(function(){showItem(\''+id+'\')});anOpen(\''+id+'\')">📺 الحلقات والفيلر</button>');return r}})();
 </script>
 </body>
 </html>
